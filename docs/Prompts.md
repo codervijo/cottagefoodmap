@@ -101,3 +101,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-11-03 — v2.C growth review
 
 > "do the v2.C growth review". GSC 28d 2026-10-04 → 2026-10-31 via the portfolio GSC client (searchanalytics + URL Inspection API). 49 of 50 v2.C URLs indexed (`/guides/labeling/virginia/` still "Discovered – currently not indexed"); 994 imp · 17 clicks · pos 9.1, all clicks on "can I sell" guides. Entry → shipped. v2.D/v2.E/v2.F (in-window) confound the totals.
+
+## 2026-11-03 — v2.G: re-check regenerated images
+
+> imagemill regenerated the images: confirm the 10 new products against each state's `allowed_foods` and add them to `CHECKED`, `git rm` the image files with no `images.jsonld.json` key, run the tests, and commit (don't deploy). 9 of 10 confirmed and added. WI cranberry walnut bread doesn't pass the strict ADR-012 rule (bread isn't named; same as MA cranberry bread), so the operator chose to keep it hidden. 40 unused files removed, 20 left. 19 of 20 state pages show an image. New orphan-file test. tsc clean, 55 tests green.

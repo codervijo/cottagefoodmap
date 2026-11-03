@@ -72,7 +72,7 @@ src/data/phrases.ts ───┘                                            dist
 | Route | Source | Count |
 |---|---|---|
 | `/` | `pages/index.astro` (own head tags, not `Seo.astro`) | 1 |
-| `/states/`, `/states/<state>/` | `pages/states/`; a checked state image (lazy, below "At a glance") + its `ImageObject` JSON-LD on 10 of 20 | 1 + 20 |
+| `/states/`, `/states/<state>/` | `pages/states/`; a checked state image (lazy, below "At a glance") + its `ImageObject` JSON-LD on 19 of 20 (not WI) | 1 + 20 |
 | `/compare/` | `pages/compare.astro` — 7 columns × every state; each cell cites its Fact (tiers cite each tier); column summaries counted from verified facts | 1 |
 | `/foods/`, `/foods/<food>/` | `pages/foods/` | 1 + 7 |
 | `/guides/` | `pages/guides/index.astro` | 1 |
@@ -199,6 +199,13 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   MA cranberry bread, PA shoofly pie, WI kringle — food type allowed, product not named. The
   caption is not rendered; the alt text and JSON-LD are used as supplied, because the files are
   regenerated elsewhere. A new or regenerated image stays hidden until checked.
+  Re-check 2026-11-03, after imagemill replaced the 10 rejected products and dropped the 30 images
+  for uncovered states (40 unused files removed): 9 of the 10 new products pass — CA chocolate chip
+  cookies, MO oatmeal cookies, PA sugar cookies, NY bagels, IN sourdough bread, MD blackberry jam
+  (each named in the list), MA Concord grape jelly and NC muscadine grape jelly ("jams and jellies"),
+  IL banana bread (Illinois allows any food not on its prohibited list). WI cranberry walnut bread
+  stays hidden under the same strict rule as MA cranberry bread: Wisconsin's list names only
+  non-hazardous baked goods "such as cookies, cakes, and muffins" (operator, 2026-11-03). Shown 19 of 20.
 
 ## 7. Tracked refactors
 
@@ -219,6 +226,8 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   is "popular" or "sold under" the state's law. ADR-012 limits which images show, but the alt text
   and JSON-LD on shown pages still carry that wording. Candidate fix: the image tool emits neutral
   text (e.g. "Homemade pecan pie in a package"), or takes the product from the state data.
+  Resolved 2026-11-03: the regenerated `description` and `caption` are neutral ("Homemade pecan pie
+  packaged for sale at a farmers market"); the product itself is still a claim, which ADR-012 covers.
 - **Fee term not stored.** `license_cost_usd` is a bare number; NJ ($100) and WA ($355) are per two
   years, stated only in notes. The license-cost fee table shows the number without the term.
 

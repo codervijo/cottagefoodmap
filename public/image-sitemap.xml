@@ -1,36 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://cottagefoodmap.com/states/alabama/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/alabama-cottage-food-pound-cake.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/alaska/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/alaska-cottage-food-wild-blueberry-jam.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/arizona/</loc>
     <image:image><image:loc>https://cottagefoodmap.com/images/arizona-cottage-food-prickly-pear-jelly.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cottagefoodmap.com/states/arkansas/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/arkansas-cottage-food-fried-hand-pies.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/california/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/california-cottage-food-meyer-lemon-marmalade.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/colorado/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/colorado-cottage-food-peach-jam.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/connecticut/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/connecticut-cottage-food-apple-cider-donuts.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/delaware/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/delaware-cottage-food-strawberry-jam.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/california-cottage-food-chocolate-chip-cookies.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/florida/</loc>
@@ -41,128 +17,48 @@
     <image:image><image:loc>https://cottagefoodmap.com/images/georgia-cottage-food-peach-preserves.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cottagefoodmap.com/states/hawaii/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/hawaii-cottage-food-passion-fruit-butter.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/idaho/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/idaho-cottage-food-potato-rolls.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/illinois/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/illinois-cottage-food-pumpkin-bread.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/illinois-cottage-food-banana-bread.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/indiana/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/indiana-cottage-food-sugar-cream-pie.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/iowa/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/iowa-cottage-food-rhubarb-bars.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/kansas/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/kansas-cottage-food-sunflower-seed-brittle.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/kentucky/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/kentucky-cottage-food-butter-cake.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/louisiana/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/louisiana-cottage-food-pecan-pralines.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/maine/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/maine-cottage-food-blueberry-muffins.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/indiana-cottage-food-sourdough-bread.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/maryland/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/maryland-cottage-food-smith-island-cake.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/maryland-cottage-food-blackberry-jam.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/massachusetts/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/massachusetts-cottage-food-cranberry-bread.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/massachusetts-cottage-food-concord-grape-jelly.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/michigan/</loc>
     <image:image><image:loc>https://cottagefoodmap.com/images/michigan-cottage-food-tart-cherry-jam.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cottagefoodmap.com/states/minnesota/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/minnesota-cottage-food-wild-rice-bread.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/mississippi/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/mississippi-cottage-food-mississippi-mud-pie.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/missouri/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/missouri-cottage-food-gooey-butter-cake.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/montana/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/montana-cottage-food-huckleberry-jam.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/nebraska/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/nebraska-cottage-food-kolaches.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/nevada/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/nevada-cottage-food-date-nut-bread.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/new-hampshire/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/new-hampshire-cottage-food-maple-candy.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/missouri-cottage-food-oatmeal-cookies.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/new-jersey/</loc>
     <image:image><image:loc>https://cottagefoodmap.com/images/new-jersey-cottage-food-blueberry-pie.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cottagefoodmap.com/states/new-mexico/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/new-mexico-cottage-food-biscochitos.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/new-york/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/new-york-cottage-food-apple-butter.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/new-york-cottage-food-bagels.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/north-carolina/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/north-carolina-cottage-food-sweet-potato-pie.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/north-dakota/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/north-dakota-cottage-food-lefse.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/north-carolina-cottage-food-muscadine-grape-jelly.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/ohio/</loc>
     <image:image><image:loc>https://cottagefoodmap.com/images/ohio-cottage-food-buckeye-candies.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cottagefoodmap.com/states/oklahoma/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/oklahoma-cottage-food-cinnamon-rolls.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/oregon/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/oregon-cottage-food-marionberry-jam.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/pennsylvania/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/pennsylvania-cottage-food-shoofly-pie.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/rhode-island/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/rhode-island-cottage-food-coffee-cake.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/south-carolina/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/south-carolina-cottage-food-benne-wafers.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/south-dakota/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/south-dakota-cottage-food-kuchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/pennsylvania-cottage-food-sugar-cookies.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cottagefoodmap.com/states/tennessee/</loc>
@@ -173,14 +69,6 @@
     <image:image><image:loc>https://cottagefoodmap.com/images/texas-cottage-food-pecan-pie.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cottagefoodmap.com/states/utah/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/utah-cottage-food-honey-butter-scones.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/vermont/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/vermont-cottage-food-maple-cream.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/virginia/</loc>
     <image:image><image:loc>https://cottagefoodmap.com/images/virginia-cottage-food-peanut-brittle.webp</image:loc></image:image>
   </url>
@@ -189,15 +77,7 @@
     <image:image><image:loc>https://cottagefoodmap.com/images/washington-cottage-food-apple-hand-pies.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cottagefoodmap.com/states/west-virginia/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/west-virginia-cottage-food-black-walnut-cake.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cottagefoodmap.com/states/wisconsin/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/wisconsin-cottage-food-kringle.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cottagefoodmap.com/states/wyoming/</loc>
-    <image:image><image:loc>https://cottagefoodmap.com/images/wyoming-cottage-food-chokecherry-jelly.webp</image:loc></image:image>
+    <image:image><image:loc>https://cottagefoodmap.com/images/wisconsin-cottage-food-cranberry-walnut-bread.webp</image:loc></image:image>
   </url>
 </urlset>
