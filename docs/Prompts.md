@@ -97,3 +97,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-11-03 — v2.G: state images
 
 > "wire the new state images into cottagefoodmap.com" (generated images, `images.jsonld.json`, `image-sitemap.xml`; don't edit them). Not in the PRD, so it was placed as v2.G on operator choice. Image text claims each food is "popular" / "sold under" state law, uncited (ADR-010), so the operator chose "check each product first", then "clearly allowed only": checked 20 products against cited allowed/prohibited lists, 10 shown (ADR-012). Image after "At a glance", lazy, alt from `description`, no visible caption; `ImageObject` JSON-LD; `robots.txt` lists the image sitemap. tsc clean, 54 tests green. Awaiting operator review before commit.
+
+## 2026-11-03 — v2.C growth review
+
+> "do the v2.C growth review". GSC 28d 2026-10-04 → 2026-10-31 via the portfolio GSC client (searchanalytics + URL Inspection API). 49 of 50 v2.C URLs indexed (`/guides/labeling/virginia/` still "Discovered – currently not indexed"); 994 imp · 17 clicks · pos 9.1, all clicks on "can I sell" guides. Entry → shipped. v2.D/v2.E/v2.F (in-window) confound the totals.
