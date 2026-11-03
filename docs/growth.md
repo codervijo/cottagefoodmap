@@ -133,7 +133,7 @@ The high-volume generic head terms ("texas cottage food law") are increasingly a
 - **Status:** active
 - **Hypothesis:** An image with `ImageObject` JSON-LD and an image sitemap gets state pages into Google Images and may add a thumbnail to web results, adding impressions to state pages that rank too low to click.
 - **KPI:** GSC search type "Image" impressions and clicks (site, and `/states/<slug>/` for AZ, FL, GA, MI, NJ, OH, TN, TX, VA, WA); web-search impressions and CTR on those 10 pages vs. the 10 state pages without an image.
-- **Baseline:** TBD — pull GSC 28d (web + image) on ship day; image search had no images to serve before this.
+- **Baseline (GSC 28d, 2026-10-04 → 2026-10-31; page rows matched with and without the trailing slash):** Web: site 3,693 imp · 45 clicks · 1.2% CTR · avg pos 12.5. The 10 state pages with an image: 334 imp · 1 click · 0.3% CTR · pos 30.9. The 10 without: 379 imp · 1 click · 0.3% CTR · pos 32.8. Image search: 0 imp · 0 clicks, site-wide.
 - **Action:** 10 checked images on state pages (ADR-012), lazy-loaded, alt + dimensions + JSON-LD; `image-sitemap.xml` added to `robots.txt`.
 - **Result:** TBD — review 2026-12-01
 - **Learning:** TBD
