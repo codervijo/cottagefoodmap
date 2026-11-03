@@ -1,0 +1,952 @@
+{
+  "alabama-cottage-food-pound-cake": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Pound cake is a classic homemade product sold under Alabama cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/alabama-cottage-food-pound-cake.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade pound cake packaged for sale, a popular cottage food in Alabama",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Alabama cottage food pound cake",
+    "width": 1200
+  },
+  "alaska-cottage-food-wild-blueberry-jam": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Wild blueberry jam is a classic homemade product sold under Alaska cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/alaska-cottage-food-wild-blueberry-jam.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade wild blueberry jam packaged for sale, a popular cottage food in Alaska",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Alaska cottage food wild blueberry jam",
+    "width": 1200
+  },
+  "arizona-cottage-food-prickly-pear-jelly": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Prickly pear jelly is a classic homemade product sold under Arizona cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/arizona-cottage-food-prickly-pear-jelly.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade prickly pear jelly packaged for sale, a popular cottage food in Arizona",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Arizona cottage food prickly pear jelly",
+    "width": 1200
+  },
+  "arkansas-cottage-food-fried-hand-pies": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Fried hand pies is a classic homemade product sold under Arkansas cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/arkansas-cottage-food-fried-hand-pies.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade fried hand pies packaged for sale, a popular cottage food in Arkansas",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Arkansas cottage food fried hand pies",
+    "width": 1200
+  },
+  "california-cottage-food-meyer-lemon-marmalade": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Meyer lemon marmalade is a classic homemade product sold under California cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/california-cottage-food-meyer-lemon-marmalade.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade Meyer lemon marmalade packaged for sale, a popular cottage food in California",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "California cottage food meyer lemon marmalade",
+    "width": 1200
+  },
+  "colorado-cottage-food-peach-jam": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Peach jam is a classic homemade product sold under Colorado cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/colorado-cottage-food-peach-jam.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade peach jam packaged for sale, a popular cottage food in Colorado",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Colorado cottage food peach jam",
+    "width": 1200
+  },
+  "connecticut-cottage-food-apple-cider-donuts": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Apple cider donuts is a classic homemade product sold under Connecticut cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/connecticut-cottage-food-apple-cider-donuts.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade apple cider donuts packaged for sale, a popular cottage food in Connecticut",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Connecticut cottage food apple cider donuts",
+    "width": 1200
+  },
+  "delaware-cottage-food-strawberry-jam": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Strawberry jam is a classic homemade product sold under Delaware cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/delaware-cottage-food-strawberry-jam.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade strawberry jam packaged for sale, a popular cottage food in Delaware",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Delaware cottage food strawberry jam",
+    "width": 1200
+  },
+  "florida-cottage-food-key-lime-cookies": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Key lime cookies is a classic homemade product sold under Florida cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/florida-cottage-food-key-lime-cookies.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade key lime cookies packaged for sale, a popular cottage food in Florida",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Florida cottage food key lime cookies",
+    "width": 1200
+  },
+  "georgia-cottage-food-peach-preserves": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Peach preserves is a classic homemade product sold under Georgia cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/georgia-cottage-food-peach-preserves.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade peach preserves packaged for sale, a popular cottage food in Georgia",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Georgia cottage food peach preserves",
+    "width": 1200
+  },
+  "hawaii-cottage-food-passion-fruit-butter": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Passion fruit butter is a classic homemade product sold under Hawaii cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/hawaii-cottage-food-passion-fruit-butter.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade passion fruit butter packaged for sale, a popular cottage food in Hawaii",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Hawaii cottage food passion fruit butter",
+    "width": 1200
+  },
+  "idaho-cottage-food-potato-rolls": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Potato rolls is a classic homemade product sold under Idaho cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/idaho-cottage-food-potato-rolls.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade potato rolls packaged for sale, a popular cottage food in Idaho",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Idaho cottage food potato rolls",
+    "width": 1200
+  },
+  "illinois-cottage-food-pumpkin-bread": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Pumpkin bread is a classic homemade product sold under Illinois cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/illinois-cottage-food-pumpkin-bread.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade pumpkin bread packaged for sale, a popular cottage food in Illinois",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Illinois cottage food pumpkin bread",
+    "width": 1200
+  },
+  "indiana-cottage-food-sugar-cream-pie": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Sugar cream pie is a classic homemade product sold under Indiana cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/indiana-cottage-food-sugar-cream-pie.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade sugar cream pie packaged for sale, a popular cottage food in Indiana",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Indiana cottage food sugar cream pie",
+    "width": 1200
+  },
+  "iowa-cottage-food-rhubarb-bars": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Rhubarb bars is a classic homemade product sold under Iowa cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/iowa-cottage-food-rhubarb-bars.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade rhubarb bars packaged for sale, a popular cottage food in Iowa",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Iowa cottage food rhubarb bars",
+    "width": 1200
+  },
+  "kansas-cottage-food-sunflower-seed-brittle": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Sunflower seed brittle is a classic homemade product sold under Kansas cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/kansas-cottage-food-sunflower-seed-brittle.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade sunflower seed brittle packaged for sale, a popular cottage food in Kansas",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Kansas cottage food sunflower seed brittle",
+    "width": 1200
+  },
+  "kentucky-cottage-food-butter-cake": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Butter cake is a classic homemade product sold under Kentucky cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/kentucky-cottage-food-butter-cake.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade butter cake packaged for sale, a popular cottage food in Kentucky",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Kentucky cottage food butter cake",
+    "width": 1200
+  },
+  "louisiana-cottage-food-pecan-pralines": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Pecan pralines is a classic homemade product sold under Louisiana cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/louisiana-cottage-food-pecan-pralines.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade pecan pralines packaged for sale, a popular cottage food in Louisiana",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Louisiana cottage food pecan pralines",
+    "width": 1200
+  },
+  "maine-cottage-food-blueberry-muffins": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Blueberry muffins is a classic homemade product sold under Maine cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/maine-cottage-food-blueberry-muffins.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade blueberry muffins packaged for sale, a popular cottage food in Maine",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Maine cottage food blueberry muffins",
+    "width": 1200
+  },
+  "maryland-cottage-food-smith-island-cake": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Smith Island cake is a classic homemade product sold under Maryland cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/maryland-cottage-food-smith-island-cake.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade Smith Island cake packaged for sale, a popular cottage food in Maryland",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Maryland cottage food smith island cake",
+    "width": 1200
+  },
+  "massachusetts-cottage-food-cranberry-bread": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Cranberry bread is a classic homemade product sold under Massachusetts cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/massachusetts-cottage-food-cranberry-bread.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade cranberry bread packaged for sale, a popular cottage food in Massachusetts",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Massachusetts cottage food cranberry bread",
+    "width": 1200
+  },
+  "michigan-cottage-food-tart-cherry-jam": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Tart cherry jam is a classic homemade product sold under Michigan cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/michigan-cottage-food-tart-cherry-jam.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade tart cherry jam packaged for sale, a popular cottage food in Michigan",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Michigan cottage food tart cherry jam",
+    "width": 1200
+  },
+  "minnesota-cottage-food-wild-rice-bread": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Wild rice bread is a classic homemade product sold under Minnesota cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/minnesota-cottage-food-wild-rice-bread.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade wild rice bread packaged for sale, a popular cottage food in Minnesota",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Minnesota cottage food wild rice bread",
+    "width": 1200
+  },
+  "mississippi-cottage-food-mississippi-mud-pie": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Mississippi mud pie is a classic homemade product sold under Mississippi cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/mississippi-cottage-food-mississippi-mud-pie.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade Mississippi mud pie packaged for sale, a popular cottage food in Mississippi",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Mississippi cottage food mississippi mud pie",
+    "width": 1200
+  },
+  "missouri-cottage-food-gooey-butter-cake": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Gooey butter cake is a classic homemade product sold under Missouri cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/missouri-cottage-food-gooey-butter-cake.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade gooey butter cake packaged for sale, a popular cottage food in Missouri",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Missouri cottage food gooey butter cake",
+    "width": 1200
+  },
+  "montana-cottage-food-huckleberry-jam": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Huckleberry jam is a classic homemade product sold under Montana cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/montana-cottage-food-huckleberry-jam.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade huckleberry jam packaged for sale, a popular cottage food in Montana",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Montana cottage food huckleberry jam",
+    "width": 1200
+  },
+  "nebraska-cottage-food-kolaches": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Kolaches is a classic homemade product sold under Nebraska cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/nebraska-cottage-food-kolaches.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade kolaches packaged for sale, a popular cottage food in Nebraska",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Nebraska cottage food kolaches",
+    "width": 1200
+  },
+  "nevada-cottage-food-date-nut-bread": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Date nut bread is a classic homemade product sold under Nevada cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/nevada-cottage-food-date-nut-bread.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade date nut bread packaged for sale, a popular cottage food in Nevada",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Nevada cottage food date nut bread",
+    "width": 1200
+  },
+  "new-hampshire-cottage-food-maple-candy": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Maple candy is a classic homemade product sold under New Hampshire cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/new-hampshire-cottage-food-maple-candy.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade maple candy packaged for sale, a popular cottage food in New Hampshire",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "New hampshire cottage food maple candy",
+    "width": 1200
+  },
+  "new-jersey-cottage-food-blueberry-pie": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Blueberry pie is a classic homemade product sold under New Jersey cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/new-jersey-cottage-food-blueberry-pie.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade blueberry pie packaged for sale, a popular cottage food in New Jersey",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "New jersey cottage food blueberry pie",
+    "width": 1200
+  },
+  "new-mexico-cottage-food-biscochitos": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Biscochitos is a classic homemade product sold under New Mexico cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/new-mexico-cottage-food-biscochitos.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade biscochitos packaged for sale, a popular cottage food in New Mexico",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "New mexico cottage food biscochitos",
+    "width": 1200
+  },
+  "new-york-cottage-food-apple-butter": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Apple butter is a classic homemade product sold under New York cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/new-york-cottage-food-apple-butter.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade apple butter packaged for sale, a popular cottage food in New York",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "New york cottage food apple butter",
+    "width": 1200
+  },
+  "north-carolina-cottage-food-sweet-potato-pie": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Sweet potato pie is a classic homemade product sold under North Carolina cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/north-carolina-cottage-food-sweet-potato-pie.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade sweet potato pie packaged for sale, a popular cottage food in North Carolina",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "North carolina cottage food sweet potato pie",
+    "width": 1200
+  },
+  "north-dakota-cottage-food-lefse": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Lefse is a classic homemade product sold under North Dakota cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/north-dakota-cottage-food-lefse.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade lefse packaged for sale, a popular cottage food in North Dakota",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "North dakota cottage food lefse",
+    "width": 1200
+  },
+  "ohio-cottage-food-buckeye-candies": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Buckeye candies is a classic homemade product sold under Ohio cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/ohio-cottage-food-buckeye-candies.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade buckeye candies packaged for sale, a popular cottage food in Ohio",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Ohio cottage food buckeye candies",
+    "width": 1200
+  },
+  "oklahoma-cottage-food-cinnamon-rolls": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Cinnamon rolls is a classic homemade product sold under Oklahoma cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/oklahoma-cottage-food-cinnamon-rolls.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade cinnamon rolls packaged for sale, a popular cottage food in Oklahoma",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Oklahoma cottage food cinnamon rolls",
+    "width": 1200
+  },
+  "oregon-cottage-food-marionberry-jam": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Marionberry jam is a classic homemade product sold under Oregon cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/oregon-cottage-food-marionberry-jam.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade marionberry jam packaged for sale, a popular cottage food in Oregon",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Oregon cottage food marionberry jam",
+    "width": 1200
+  },
+  "pennsylvania-cottage-food-shoofly-pie": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Shoofly pie is a classic homemade product sold under Pennsylvania cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/pennsylvania-cottage-food-shoofly-pie.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade shoofly pie packaged for sale, a popular cottage food in Pennsylvania",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Pennsylvania cottage food shoofly pie",
+    "width": 1200
+  },
+  "rhode-island-cottage-food-coffee-cake": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Coffee cake is a classic homemade product sold under Rhode Island cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/rhode-island-cottage-food-coffee-cake.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade coffee cake packaged for sale, a popular cottage food in Rhode Island",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Rhode island cottage food coffee cake",
+    "width": 1200
+  },
+  "south-carolina-cottage-food-benne-wafers": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Benne wafers is a classic homemade product sold under South Carolina cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/south-carolina-cottage-food-benne-wafers.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade benne wafers packaged for sale, a popular cottage food in South Carolina",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "South carolina cottage food benne wafers",
+    "width": 1200
+  },
+  "south-dakota-cottage-food-kuchen": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Kuchen is a classic homemade product sold under South Dakota cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/south-dakota-cottage-food-kuchen.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade kuchen packaged for sale, a popular cottage food in South Dakota",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "South dakota cottage food kuchen",
+    "width": 1200
+  },
+  "tennessee-cottage-food-chess-pie": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Chess pie is a classic homemade product sold under Tennessee cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/tennessee-cottage-food-chess-pie.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade chess pie packaged for sale, a popular cottage food in Tennessee",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Tennessee cottage food chess pie",
+    "width": 1200
+  },
+  "texas-cottage-food-pecan-pie": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Pecan pie is a classic homemade product sold under Texas cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/texas-cottage-food-pecan-pie.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade pecan pie packaged for sale, a popular cottage food in Texas",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Texas cottage food pecan pie",
+    "width": 1200
+  },
+  "utah-cottage-food-honey-butter-scones": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Honey butter scones is a classic homemade product sold under Utah cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/utah-cottage-food-honey-butter-scones.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade honey butter scones packaged for sale, a popular cottage food in Utah",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Utah cottage food honey butter scones",
+    "width": 1200
+  },
+  "vermont-cottage-food-maple-cream": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Maple cream is a classic homemade product sold under Vermont cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/vermont-cottage-food-maple-cream.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade maple cream packaged for sale, a popular cottage food in Vermont",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Vermont cottage food maple cream",
+    "width": 1200
+  },
+  "virginia-cottage-food-peanut-brittle": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Peanut brittle is a classic homemade product sold under Virginia cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/virginia-cottage-food-peanut-brittle.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade peanut brittle packaged for sale, a popular cottage food in Virginia",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Virginia cottage food peanut brittle",
+    "width": 1200
+  },
+  "washington-cottage-food-apple-hand-pies": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Apple hand pies is a classic homemade product sold under Washington cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/washington-cottage-food-apple-hand-pies.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade apple hand pies packaged for sale, a popular cottage food in Washington",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Washington cottage food apple hand pies",
+    "width": 1200
+  },
+  "west-virginia-cottage-food-black-walnut-cake": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Black walnut cake is a classic homemade product sold under West Virginia cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/west-virginia-cottage-food-black-walnut-cake.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade black walnut cake packaged for sale, a popular cottage food in West Virginia",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "West virginia cottage food black walnut cake",
+    "width": 1200
+  },
+  "wisconsin-cottage-food-kringle": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Kringle is a classic homemade product sold under Wisconsin cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/wisconsin-cottage-food-kringle.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade kringle packaged for sale, a popular cottage food in Wisconsin",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Wisconsin cottage food kringle",
+    "width": 1200
+  },
+  "wyoming-cottage-food-chokecherry-jelly": {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "acquireLicensePage": "https://lamill.io/contact",
+    "caption": "Chokecherry jelly is a classic homemade product sold under Wyoming cottage food laws.",
+    "contentUrl": "https://cottagefoodmap.com/images/wyoming-cottage-food-chokecherry-jelly.webp",
+    "copyrightNotice": "© 2026 lamill.io",
+    "creator": {
+      "@type": "Organization",
+      "name": "lamill.io"
+    },
+    "creditText": "lamill.io",
+    "description": "Homemade chokecherry jelly packaged for sale, a popular cottage food in Wyoming",
+    "encodingFormat": "image/webp",
+    "height": 800,
+    "license": "https://lamill.io/image-license",
+    "name": "Wyoming cottage food chokecherry jelly",
+    "width": 1200
+  }
+}

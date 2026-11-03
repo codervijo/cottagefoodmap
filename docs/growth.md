@@ -128,3 +128,12 @@ The high-volume generic head terms ("texas cottage food law") are increasingly a
 - **Action:** Every one of the 140 cells shows its source and verified date; column summaries computed from the data; title carries the state count ("Compare Cottage Food Laws in 20 U.S. States"); body text 232 → 472 words (citations excluded).
 - **Result:** TBD — review 2026-11-20
 - **Learning:** TBD
+
+## 2026-11-03 — v2.G: state images on 10 state pages + image sitemap
+- **Status:** active
+- **Hypothesis:** An image with `ImageObject` JSON-LD and an image sitemap gets state pages into Google Images and may add a thumbnail to web results, adding impressions to state pages that rank too low to click.
+- **KPI:** GSC search type "Image" impressions and clicks (site, and `/states/<slug>/` for AZ, FL, GA, MI, NJ, OH, TN, TX, VA, WA); web-search impressions and CTR on those 10 pages vs. the 10 state pages without an image.
+- **Baseline:** TBD — pull GSC 28d (web + image) on ship day; image search had no images to serve before this.
+- **Action:** 10 checked images on state pages (ADR-012), lazy-loaded, alt + dimensions + JSON-LD; `image-sitemap.xml` added to `robots.txt`.
+- **Result:** TBD — review 2026-12-01
+- **Learning:** TBD

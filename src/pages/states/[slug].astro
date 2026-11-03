@@ -3,12 +3,14 @@ import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/Seo.astro";
 import { StateDetail } from "../../components/StateDetail.tsx";
 import { STATES } from "../../data/states";
+import { imageForState } from "../../data/images";
 
 export function getStaticPaths() {
   return STATES.map((state) => ({ params: { slug: state.slug }, props: { state } }));
 }
 
 const { state } = Astro.props;
+const image = imageForState(state.slug);
 ---
 <Layout>
   <Seo
@@ -19,6 +21,7 @@ const { state } = Astro.props;
     crumb={state.name}
     ogType="article"
   />
+  {image && <script slot="head" type="application/ld+json" set:html={JSON.stringify(image)} />}
 
-  <StateDetail state={state} />
+  <StateDetail state={state} image={image} />
 </Layout>

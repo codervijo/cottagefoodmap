@@ -1,6 +1,6 @@
 # Architecture — cottagefoodmap.com
 
-Status as of v2.F (2026-10-23). Roadmap and phases live in `docs/prd.md`.
+Status as of v2.G (2026-11-03). Roadmap and phases live in `docs/prd.md`.
 
 ## 1. Overview
 
@@ -25,6 +25,7 @@ src/data/phrases.ts ───┘                                            dist
 | `src/data/foods.ts` | 7 `FoodCategory` entries with substring `match` terms; `foodMatches`, `statusForFood`, `STATUS_ANSWER` |
 | `src/data/format.ts` | Shared display strings: `channelLabel` (Yes / No / No — not authorized / Not addressed), `capLabel` (all tiers), `capAmounts` |
 | `src/data/guide.ts` | Cited statements for guide pages: each restates one verified `Fact` and carries its citation (`permitStatement`, `costStatement`, `capStatements`, `channelStatement`, `foodNotes`, `overrideStatement`, …); `faqJsonLd` builds FAQPage markup from the same objects the page renders |
+| `src/data/images.ts` | State images (v2.G): reads the generated `images.jsonld.json`; `imageForState` returns an entry only if its key is in `CHECKED` (ADR-012); `imagePath` |
 | `src/components/guide/` | `Cite.astro` (source link + verified date), `CitedList.astro` (statements, each followed by its citation), `QaSection.astro` (question headings + FAQPage JSON-LD) |
 | `src/data/phrases.ts` | Short data-derived phrases for titles/descriptions (`permitPhrase`, `costPhrase`, `costTitle`, `capPhrase`, `joinPhrases`); unverified facts return `null` |
 | `src/layouts/Layout.astro` | HTML shell, header nav, footer disclaimer, site-wide `WebSite` JSON-LD, `og:image` (`/og.png`), GA4 (only when `PUBLIC_GA_ID` is set at build) |
@@ -34,9 +35,9 @@ src/data/phrases.ts ───┘                                            dist
 | `src/components/Fact.tsx` | React: renders one `Fact<T>` with source link and verified date |
 | `src/components/Disclaimer.astro` / `.tsx` | "Not legal advice" notice |
 | `src/pages/` | Routes — see §4 |
-| `src/__tests__/` | Vitest: `seo.test.js`, `trailing-slash.test.js`, `foods.test.ts`, `smoke.test.js`, `built-head.test.js`, `guides.test.js`, and `compare.test.js` (read `dist/`; run after build) |
+| `src/__tests__/` | Vitest: `seo.test.js`, `trailing-slash.test.js`, `foods.test.ts`, `smoke.test.js`, `built-head.test.js`, `guides.test.js`, `compare.test.js`, and `images.test.js` (read `dist/`; run after build) |
 | `genai/` | Original Lovable/TanStack Start export the Astro port was translated from (v1.B). Reference only; not built |
-| `public/` | `_headers` (cache + security headers), `robots.txt`, `favicon.svg`, IndexNow key file |
+| `public/` | `_headers` (cache + security headers), `robots.txt` (both sitemaps), generated `images/` + `image-sitemap.xml` (not edited here), `favicon.svg`, IndexNow key file |
 
 ## 3. Data model
 
@@ -71,7 +72,7 @@ src/data/phrases.ts ───┘                                            dist
 | Route | Source | Count |
 |---|---|---|
 | `/` | `pages/index.astro` (own head tags, not `Seo.astro`) | 1 |
-| `/states/`, `/states/<state>/` | `pages/states/` | 1 + 20 |
+| `/states/`, `/states/<state>/` | `pages/states/`; a checked state image (lazy, below "At a glance") + its `ImageObject` JSON-LD on 10 of 20 | 1 + 20 |
 | `/compare/` | `pages/compare.astro` — 7 columns × every state; each cell cites its Fact (tiers cite each tier); column summaries counted from verified facts | 1 |
 | `/foods/`, `/foods/<food>/` | `pages/foods/` | 1 + 7 |
 | `/guides/` | `pages/guides/index.astro` | 1 |
@@ -186,6 +187,19 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   - **Maryland cap = $100,000** from the enacted 2026 chapter law, though COMAR, MDH's guidelines, and the
     General Assembly's statute page still show $50,000; the notes and caveats say so.
 
+- **ADR-012 (v2.G) — A picture of a food is a claim about the law.** The state images come from
+  another tool with AI-generated products and alt/caption text ("a popular cottage food in Texas")
+  that cites nothing. An image is shown only if its pictured product matches an item in the
+  state's cited allowed-food data, recorded per image key in `images.ts` `CHECKED`; otherwise the
+  page gets no image. Operator chose the strict reading (2026-11-03): only products the data names
+  or clearly covers. Checked 20, shown 10 (AZ, FL, GA, MI, NJ, OH, TN, TX, VA, WA). Left out:
+  Indiana sugar cream pie (cream pies prohibited); NC sweet potato pie, MD Smith Island cake
+  (perishable icings), MO gooey butter cake (dairy), NY apple butter (fruit butters not listed),
+  CA Meyer lemon marmalade (21 CFR 150 fruit not checked) — not supported; IL pumpkin bread,
+  MA cranberry bread, PA shoofly pie, WI kringle — food type allowed, product not named. The
+  caption is not rendered; the alt text and JSON-LD are used as supplied, because the files are
+  regenerated elsewhere. A new or regenerated image stays hidden until checked.
+
 ## 7. Tracked refactors
 
 - **Text-based food matching.** Status still depends on list wording. v1.D narrowed matching to
@@ -201,6 +215,10 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   source (e.g. Virginia's labeling notes come from the VDACS FAQ while the fact cites the statute).
   Guides now show every note with its fact's citation, which makes this visible. Candidate fix: an
   optional `sources` list on `Fact`, like overrides have since v2.D.
+- **Image text is uncited.** The supplied `description` (alt) and `caption` assert that each food
+  is "popular" or "sold under" the state's law. ADR-012 limits which images show, but the alt text
+  and JSON-LD on shown pages still carry that wording. Candidate fix: the image tool emits neutral
+  text (e.g. "Homemade pecan pie in a package"), or takes the product from the state data.
 - **Fee term not stored.** `license_cost_usd` is a bare number; NJ ($100) and WA ($355) are per two
   years, stated only in notes. The license-cost fee table shows the number without the term.
 

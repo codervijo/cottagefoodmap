@@ -3,8 +3,10 @@ import { isUnverified } from "../data/schema";
 import { STATES } from "../data/states";
 import { FactRow, YesNo, MoneyOrNone, SalesCap, BulletList } from "./Fact";
 import { Disclaimer } from "./Disclaimer";
+import type { StateImage } from "../data/images";
+import { imagePath } from "../data/images";
 
-export function StateDetail({ state }: { state: StateLaw }) {
+export function StateDetail({ state, image }: { state: StateLaw; image?: StateImage | null }) {
   const otherStates = STATES.filter((s) => s.slug !== state.slug).slice(0, 4);
 
   return (
@@ -31,6 +33,18 @@ export function StateDetail({ state }: { state: StateLaw }) {
         <FactRow label="Training required" fact={state.training_required} render={(v) => <YesNo value={v} />} />
         <FactRow label="Home inspection" fact={state.inspection_required} render={(v) => <YesNo value={v} />} />
       </dl>
+
+      {image && (
+        <img
+          className="mt-8 h-auto w-full rounded"
+          src={imagePath(image)}
+          alt={image.description}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
 
       <h2 className="mt-10 font-serif text-xl">Permit details</h2>
       <dl className="mt-2 divide-y divide-rule border-y border-rule">

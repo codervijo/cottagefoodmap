@@ -93,3 +93,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-10-23 — v2.F: cited compare page
 
 > "start v2.F". `compare.astro` rebuilt: each of the 140 cells shows value + source link + verified date (tiered caps cite each tier); "What the table shows" summarizes each column with counts from the verified facts; title carries the state count; one-line disclaimer; BreadcrumbList crumb. Fees shown as stored; the fee term stays on state pages (tracked refactor). New `compare.test.js`. 214 pages, tsc clean, 50 tests green. Awaiting operator review before commit.
+
+## 2026-11-03 — v2.G: state images
+
+> "wire the new state images into cottagefoodmap.com" (generated images, `images.jsonld.json`, `image-sitemap.xml`; don't edit them). Not in the PRD, so it was placed as v2.G on operator choice. Image text claims each food is "popular" / "sold under" state law, uncited (ADR-010), so the operator chose "check each product first", then "clearly allowed only": checked 20 products against cited allowed/prohibited lists, 10 shown (ADR-012). Image after "At a glance", lazy, alt from `description`, no visible caption; `ImageObject` JSON-LD; `robots.txt` lists the image sitemap. tsc clean, 54 tests green. Awaiting operator review before commit.

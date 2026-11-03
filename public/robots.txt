@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cottagefoodmap.com/sitemap-index.xml
+Sitemap: https://cottagefoodmap.com/image-sitemap.xml
