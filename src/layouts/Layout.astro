@@ -2,7 +2,7 @@
 import "../styles/global.css";
 const year = new Date().getFullYear();
 // GA4 is injected only when PUBLIC_GA_ID is set (Cloudflare Pages env var, inlined at build).
-const GA_ID = import.meta.env.PUBLIC_GA_ID;
+const GA_ID = (import.meta.env.PUBLIC_GA_ID || "G-MQ29YHTMML");
 ---
 <!doctype html>
 <html lang="en">
