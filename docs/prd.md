@@ -4,7 +4,7 @@ prd_version: 2
 project_version: v2.G
 status: active
 owner: Vijo
-last_updated: 2026-11-03
+last_updated: 2026-11-21
 ---
 
 # cottagefoodmap.com — PRD
@@ -87,6 +87,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v3.F** | startup checklist | pick a state; ordered steps (permit/registration, training, inspection, fee, label items), each from a cited fact; printable; operator-added 2026-10-21, order vs. state batches set in v3.A | planned |
 | **v3.G** | label checklist | pick a state and food; every required label line plus lines naming that food, as a tick-box list (not a mock label, per ADR-010); operator-added 2026-10-21, order vs. state batches set in v3.A | planned |
 | **v3.H** | sales-channel filter | filter states by channel (online in-state, delivery, farmers market, out-of-state shipping, retail/resale), using the stored ChannelStatus values incl. Not addressed / not authorized; operator-added 2026-10-21, order vs. state batches set in v3.A | planned |
+| **v3.I** | label checklist image | Per covered state, an original image of the state's required label statements for image search ("cottage food label requirements", "texas ingredient label requirements", "ohio cottage food label example" — 73 web impressions on label queries in the 90 days to 2026-11-18, 1 image-search impression site-wide; small, but impressions are the funnel stage being optimized). **Per ADR-010 this is a checklist, not a sample label:** every line is a cited `Fact` (same data as v3.G), source and verified date printed on the image, no layout, font or placement implied; a state with sparse label facts gets a shorter list, not filler. Rendered at build time from the data (SVG → PNG/WebP), not by imagemill — generated images can't be trusted to reproduce cited text. On the state page and the v3.G checklist page, with alt text, explicit size, `ImageObject` JSON-LD and an `image-sitemap.xml` entry (v2.G conventions). Operator-added 2026-11-21; builds on v3.G's data, so it follows v3.G. | planned |
 | **v4.A** | plan v4 | resolve the v4 open questions in §6; define v4 build phases | planned |
 | **v4.B** | conformance leftovers *(from v1.F)* | GA4 measurement ID + `PUBLIC_GA_ID` in Cloudflare (snippet already in `Layout.astro`); GitHub repo rename to the full domain (CHECK_040) | planned |
 | **v4.C** | change data model | `LawChange` dataset under `src/data/changes/` reusing `Fact<>` (instrument, status, effective date, summary, field changes with from → to); stable per-fact anchors on state pages from one `FACT_ANCHORS` map (`#fact-<field>`); drift test: newest effective change per field must match the current `StateLaw` value; test that all 63 baseline sitemap URLs still resolve | planned |
