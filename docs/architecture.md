@@ -1,6 +1,6 @@
 # Architecture — cottagefoodmap.com
 
-Status as of v2.G (2026-11-03). Roadmap and phases live in `docs/prd.md`.
+Status as of v2.H (2026-11-24). Roadmap and phases live in `docs/prd.md`.
 
 ## 1. Overview
 
@@ -25,6 +25,9 @@ src/data/phrases.ts ───┘                                            dist
 | `src/data/foods.ts` | 7 `FoodCategory` entries with substring `match` terms; `foodMatches`, `statusForFood`, `STATUS_ANSWER` |
 | `src/data/format.ts` | Shared display strings: `channelLabel` (Yes / No / No — not authorized / Not addressed), `capLabel` (all tiers), `capAmounts` |
 | `src/data/guide.ts` | Cited statements for guide pages: each restates one verified `Fact` and carries its citation (`permitStatement`, `costStatement`, `capStatements`, `channelStatement`, `foodNotes`, `overrideStatement`, …); `faqJsonLd` builds FAQPage markup from the same objects the page renders |
+| `src/data/recent.ts` | `recentlyReviewed(n)`: states ordered by `last_reviewed` (v2.H) |
+| `src/components/RecentlyReviewed.astro` | "Recently reviewed states" block on `/`, `/states/`, `/guides/`, `/foods/` (v2.H) |
+| `scripts/crawl-check.mjs` | Live crawl check against production (`pnpm crawl-check`, v2.H): robots + sitemaps, every sitemap URL 200 with no redirect, Googlebot-UA sample, legacy URL hop counts |
 | `src/data/images.ts` | State images (v2.G): reads the generated `images.jsonld.json`; `imageForState` returns an entry only if its key is in `CHECKED` (ADR-012); `imagePath` |
 | `src/components/guide/` | `Cite.astro` (source link + verified date), `CitedList.astro` (statements, each followed by its citation), `QaSection.astro` (question headings + FAQPage JSON-LD) |
 | `src/data/phrases.ts` | Short data-derived phrases for titles/descriptions (`permitPhrase`, `costPhrase`, `costTitle`, `capPhrase`, `joinPhrases`); unverified facts return `null` |
@@ -35,7 +38,7 @@ src/data/phrases.ts ───┘                                            dist
 | `src/components/Fact.tsx` | React: renders one `Fact<T>` with source link and verified date |
 | `src/components/Disclaimer.astro` / `.tsx` | "Not legal advice" notice |
 | `src/pages/` | Routes — see §4 |
-| `src/__tests__/` | Vitest: `seo.test.js`, `trailing-slash.test.js`, `foods.test.ts`, `smoke.test.js`, `built-head.test.js`, `guides.test.js`, `compare.test.js`, and `images.test.js` (read `dist/`; run after build) |
+| `src/__tests__/` | Vitest: `seo.test.js`, `trailing-slash.test.js`, `foods.test.ts`, `smoke.test.js`, `built-head.test.js`, `guides.test.js`, `compare.test.js`, `images.test.js`, `canonical-urls.test.js`, and `crawl.test.js` (read `dist/`; run after build; `lib/site.js` parses `dist/` into pages + link graph) |
 | `genai/` | Original Lovable/TanStack Start export the Astro port was translated from (v1.B). Reference only; not built |
 | `public/` | `_headers` (cache + security headers), `robots.txt` (both sitemaps), generated `images/` + `image-sitemap.xml` (not edited here), `favicon.svg`, IndexNow key file |
 
@@ -207,6 +210,15 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   stays hidden under the same strict rule as MA cranberry bread: Wisconsin's list names only
   non-hazardous baked goods "such as cookies, cakes, and muffins" (operator, 2026-11-03). Shown 19 of 20.
 
+- **ADR-013 (v2.H) — Sitemap `lastmod` is the newest verification date the page shows.** Every
+  rendered verification date is a `<time datetime data-verified>`; `astro.config.mjs` reads the
+  built page and takes the newest. A page that shows none (`/about/`) gets no `lastmod`. Template
+  changes (e.g. v2.D) don't move `lastmod`: it under-reports rather than claim changes to facts
+  that weren't re-checked. The "Recently reviewed states" block ranks by `last_reviewed` (the date
+  of a state's research pass), not by its newest single `last_verified`, so a re-checked override
+  source can't push an old state above a newly added one. State pages link to their 7 "can I sell"
+  guides (was v4.G).
+
 ## 7. Tracked refactors
 
 - **Text-based food matching.** Status still depends on list wording. v1.D narrowed matching to
@@ -233,6 +245,10 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
 
 ## 8. Known issues
 
+- **Two-hop redirect for `http://` + slashless URLs.** `http://cottagefoodmap.com/states/texas` →
+  301 (Cloudflare HTTPS, at the edge) → 308 (Pages trailing slash) → 200. Pages can't merge them;
+  a Cloudflare Single Redirect rule could. Only historical URLs take this path (BUG-003), and
+  `scripts/crawl-check.mjs` reports it as ↷.
 - **Hard-to-fetch official sources** (relevant to the v4 source watcher): cdph.ca.gov serves an
   incomplete TLS certificate chain (strict clients fail); agriculture.ny.gov returns 403 to
   non-browser clients for PDFs and forms; statutes.capitol.texas.gov is a JavaScript shell (use

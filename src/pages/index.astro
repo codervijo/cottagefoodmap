@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Disclaimer from "../components/Disclaimer.astro";
+import RecentlyReviewed from "../components/RecentlyReviewed.astro";
 import { STATES } from "../data/states";
 import { FOODS } from "../data/foods";
 
@@ -71,6 +72,8 @@ const shortDescription = `Sourced home-food rules for ${STATES.length} U.S. stat
     </div>
 
     <div class="double-rule mt-12 pt-8"></div>
+
+    <RecentlyReviewed class="mb-10" />
 
     <section>
       <h2 class="font-serif text-2xl">States covered</h2>

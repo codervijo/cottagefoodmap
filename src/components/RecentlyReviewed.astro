@@ -1,0 +1,23 @@
+---
+// v2.H: links to the states most recently reviewed against their official sources, so new and
+// re-reviewed state pages get prominent internal links from the home page and hubs.
+// Dates come from each record's `last_reviewed`; nothing is entered here.
+import { recentlyReviewed } from "../data/recent";
+import { formatDate } from "../data/format";
+const { n = 5, class: cls = "" } = Astro.props as { n?: number; class?: string };
+const recent = recentlyReviewed(n);
+---
+{recent.length > 0 && (
+  <section class={cls} data-recently-reviewed>
+    <h2 class="font-serif text-xl">Recently reviewed states</h2>
+    <p class="mt-1 text-sm text-muted-foreground">The state records most recently checked against their official sources.</p>
+    <ul class="mt-3 grid grid-cols-1 gap-2 text-sm md:grid-cols-2">
+      {recent.map((r) => (
+        <li>
+          <a href={`/states/${r.slug}/`}>{r.name}</a>
+          <span class="citation"> · Reviewed <time datetime={r.reviewed} data-verified>{formatDate(r.reviewed)}</time></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

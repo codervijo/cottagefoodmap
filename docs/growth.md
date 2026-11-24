@@ -137,3 +137,12 @@ The high-volume generic head terms ("texas cottage food law") are increasingly a
 - **Action:** 10 checked images on state pages (ADR-012), lazy-loaded, alt + dimensions + JSON-LD; `image-sitemap.xml` added to `robots.txt`.
 - **Result:** TBD — review 2026-12-01
 - **Learning:** TBD
+
+## 2026-11-24 — v2.H: crawl efficiency + discoverability
+- **Status:** active
+- **Hypothesis:** Accurate per-page `lastmod` and in-content links from hubs and state pages help Google spend crawls on canonical pages and recrawl changed ones sooner. Redirected crawls (historical slashless and `http://` URLs, BUG-003) should keep falling as Google drops them.
+- **KPI:** GSC Crawl stats → "Moved permanently (301)" daily count (no API; read in the UI); GSC page rows without a trailing slash; impressions and clicks on `/guides/sell/*` (now linked from every state page); index status of new pages in the next state batch.
+- **Baseline:** Crawl stats 301 chart (operator screenshot, 2026-11-24): peak ~25/day in early Sept, 0–7/day since mid-Oct, read from the chart (not exported). GSC 28d to 2026-11-21: 211 page rows, 9 without a trailing slash (25 imp), all from the original 5 states. Sitemap: 0 of 213 entries had `lastmod`. URL Inspection (6 URLs): all indexed, fetch successful, Google canonical = ours.
+- **Action:** sitemap `lastmod` from each page's newest shown verification date (212 of 213); "Recently reviewed states" block on home and hubs; state pages link to their 7 "can I sell" guides; `crawl.test.js` + `canonical-urls.test.js`; `pnpm crawl-check` for live checks.
+- **Result:** TBD — review 2026-12-22
+- **Learning:** TBD

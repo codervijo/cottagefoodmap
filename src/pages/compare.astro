@@ -162,7 +162,7 @@ const summaries: { label: string; text: string }[] = [
                             rel="noopener noreferrer"
                             title={l.cite.source_title ?? l.cite.source_url}
                             aria-label={`Source: ${l.cite.source_title ?? l.cite.source_url}`}
-                          >Source</a> · {formatDate(l.cite.last_verified)}
+                          >Source</a> · <time datetime={l.cite.last_verified} data-verified>{formatDate(l.cite.last_verified)}</time>
                         </span>
                       </div>
                     )) : "Unverified"}

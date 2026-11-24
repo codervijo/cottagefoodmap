@@ -11,6 +11,36 @@ Fields: **Repro** · **Expected** · **Actual** · **Where** · **Severity**
 
 ## Fixed bugs
 
+### BUG-003 · 2026-11-24 — GSC: ~20% of crawl requests answered with a redirect
+
+- **Repro:** GSC → Settings → Crawl stats → By response: about 20% "Moved permanently (301)".
+- **Expected:** every URL the site emits (links, canonicals, `og:url`, JSON-LD, sitemaps) serves
+  200 with no redirect hop.
+- **Actual:** it already does. On 2026-11-24 all 6,366 same-site URL references in `dist/` (237
+  unique) were clean: https, apex host, trailing slash on pages. All 237 returned 200 live,
+  requested without following redirects. No source file builds a slashless path.
+- **Where:** not in the site's output. The redirects come from URLs Google already has on file:
+  - **Slashless page URLs** (`/states/texas`, `/guides/sell/honey/ohio`) from before v1.B
+    (`trailingSlash: 'always'`, 2026-09-15). Cloudflare Pages answers them with **308** (not 301)
+    to `/path/`. GSC page data (28d to 2026-11-21) still has 9 slashless rows, all from the
+    original 5 states, 25 imp in total, down from 28 rows in the 2026-10-18 window.
+  - **`http://` URLs:** Cloudflare's HTTPS redirect is the only **301** found. `www.` does not
+    resolve. `/x/index.html` → 308.
+  - The `cottagefoodmap.pages.dev` mirror serves 200. Its canonicals point to the apex domain.
+- **Severity:** minor. These redirect hops are spent on historical URLs, and Google drops them as it
+  recrawls. The share is not measured: GSC Crawl Stats has no API, so the redirecting URLs can't be
+  listed.
+- **Notes:** The historical 308/301 redirects are kept on purpose: they move old URLs and backlinks
+  to the canonical page. GSC files Cloudflare's 308s under "Moved permanently (301)". The
+  operator's Crawl stats screenshot (2026-11-24) lists `/foods/coffee-and-tea`, `/states/texas`,
+  `/guides/labeling/california`, and `http://cottagefoodmap.com/` as 301; the slashless ones
+  return 308 when requested directly. Daily count: peak ~25 (early Sept), 0–7/day since mid-Oct.
+- **Fixed in** — guard only: `src/__tests__/canonical-urls.test.js` checks every same-site URL in
+  `dist/` (a, link, meta, img, JSON-LD, both sitemaps): https + apex host, trailing slash on
+  pages, and a file in `dist/` behind each URL. The existing `trailing-slash.test.js` regex-scans
+  source only and couldn't see JSON-LD, sitemaps, or hrefs built from variables. Checked by
+  injecting a slashless link, an `http://` link, and a dead link (all three caught).
+
 ### BUG-002 · 2026-09-22 — Florida shows out-of-state shipping as "Yes"
 
 - **Repro:** open `/compare/` (Florida row) or `/states/florida/` (Sales channels).

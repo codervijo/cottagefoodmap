@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/Seo.astro";
+import RecentlyReviewed from "../../components/RecentlyReviewed.astro";
 import { FOODS } from "../../data/foods";
 ---
 <Layout>
@@ -27,5 +28,7 @@ import { FOODS } from "../../data/foods";
         </li>
       ))}
     </ul>
+
+    <RecentlyReviewed class="mt-10" />
   </div>
 </Layout>

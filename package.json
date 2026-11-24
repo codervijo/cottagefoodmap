@@ -12,7 +12,8 @@
     "astro": "astro",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:seo": "vitest run src/__tests__/seo.test.js"
+    "test:seo": "vitest run src/__tests__/seo.test.js",
+    "crawl-check": "node scripts/crawl-check.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

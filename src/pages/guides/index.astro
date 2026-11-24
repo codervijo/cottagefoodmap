@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/Seo.astro";
+import RecentlyReviewed from "../../components/RecentlyReviewed.astro";
 import { STATES } from "../../data/states";
 import { FOODS } from "../../data/foods";
 ---
@@ -18,6 +19,8 @@ import { FOODS } from "../../data/foods";
       Short, sourced answers to the questions people search for most. Every answer links back to
       the official state page it came from.
     </p>
+
+    <RecentlyReviewed class="mt-8" />
 
     <section class="mt-8">
       <h2 class="font-serif text-2xl">Cottage food license cost</h2>

@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/Seo.astro";
+import RecentlyReviewed from "../../components/RecentlyReviewed.astro";
 import { StatesList } from "../../components/StatesList.tsx";
 import { STATES } from "../../data/states";
 ---
@@ -13,4 +14,8 @@ import { STATES } from "../../data/states";
   />
 
   <StatesList states={STATES} client:load />
+
+  <div class="container-prose pb-10">
+    <RecentlyReviewed />
+  </div>
 </Layout>

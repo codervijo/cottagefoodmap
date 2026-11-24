@@ -1,6 +1,7 @@
 import type { StateLaw } from "../data/schema";
 import { isUnverified } from "../data/schema";
 import { STATES } from "../data/states";
+import { FOODS } from "../data/foods";
 import { FactRow, YesNo, MoneyOrNone, SalesCap, BulletList } from "./Fact";
 import { Disclaimer } from "./Disclaimer";
 import type { StateImage } from "../data/images";
@@ -56,6 +57,17 @@ export function StateDetail({ state, image }: { state: StateLaw; image?: StateIm
         <FactRow label="Allowed" fact={state.allowed_foods} render={(items) => <BulletList items={items} />} />
         <FactRow label="Prohibited" fact={state.prohibited_foods} render={(items) => <BulletList items={items} />} />
       </dl>
+
+      <h2 className="mt-10 font-serif text-xl">Can I sell it in {state.name}?</h2>
+      <ul className="mt-3 grid grid-cols-1 gap-2 text-sm md:grid-cols-2" data-sell-guides>
+        {FOODS.map((f) => (
+          <li key={f.slug}>
+            <a href={`/guides/sell/${f.slug}/${state.slug}/`}>
+              Can I sell {f.name.toLowerCase()} in {state.name}?
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <h2 className="mt-10 font-serif text-xl">Labeling requirements</h2>
       <dl className="mt-2 divide-y divide-rule border-y border-rule">

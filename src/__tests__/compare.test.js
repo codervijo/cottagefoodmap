@@ -18,7 +18,7 @@ describe.skipIf(!html)('compare page (dist/)', () => {
   it('every cell shows a cited value with a verified date, or says Unverified', () => {
     for (const c of cells) {
       if (c.trim() === 'Unverified') continue;
-      const cites = [...c.matchAll(/<a href="(https:\/\/[^"]+)"[^>]*>Source<\/a> · ([A-Z][a-z]{2} \d{1,2}, \d{4})/g)];
+      const cites = [...c.matchAll(/<a href="(https:\/\/[^"]+)"[^>]*>Source<\/a> · <time datetime="\d{4}-\d{2}-\d{2}" data-verified>([A-Z][a-z]{2} \d{1,2}, \d{4})<\/time>/g)];
       const values = [...c.matchAll(/<div class="mb-1">/g)];
       expect(cites.length, c).toBeGreaterThan(0);
       expect(cites.length, c).toBe(values.length);

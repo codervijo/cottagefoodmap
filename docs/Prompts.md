@@ -105,3 +105,11 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-11-03 — v2.G: re-check regenerated images
 
 > imagemill regenerated the images: confirm the 10 new products against each state's `allowed_foods` and add them to `CHECKED`, `git rm` the image files with no `images.jsonld.json` key, run the tests, and commit (don't deploy). 9 of 10 confirmed and added. WI cranberry walnut bread doesn't pass the strict ADR-012 rule (bread isn't named; same as MA cranberry bread), so the operator chose to keep it hidden. 40 unused files removed, 20 left. 19 of 20 state pages show an image. New orphan-file test. tsc clean, 55 tests green.
+
+## 2026-11-24 — BUG-003: crawl redirects audit
+
+> "GSC shows 20% of crawl requests return 301 redirects, apparently due to trailing-slash inconsistencies. Audit and fix…". Audited `dist/`: 6,366 same-site URL references (237 unique) across links, canonicals, og:url, JSON-LD, and both sitemaps, all canonical, all 200 live without following redirects. Trailing-slash redirects are Cloudflare 308s on pre-v1.B slashless URLs (9 still in GSC page data, 25 imp); the only 301 is http → https. Historical redirects kept. Added `canonical-urls.test.js` (dist-level guard). 59 tests green, tsc clean. Not committed.
+
+## 2026-11-24 — v2.H: crawl efficiency + discoverability
+
+> Screenshot: GSC Crawl stats "Moved permanently (301)" examples, which are slashless legacy URLs and `http://`; their 308s are counted as 301 (BUG-003 updated). Then a crawl list (lastmod, orphans/click depth, broken links/redirect chains, canonical/robots, links to new pages, duplicates/thin content, Googlebot via Cloudflare, regression tests; "prioritize crawl efficiency and discoverability before expanding content"). Not in the PRD: the operator placed it as v2.H ("option 1, your defaults"). Built: lastmod from rendered `<time data-verified>` dates (ADR-013); "Recently reviewed states" block ranked by `last_reviewed` (first try ranked by newest `last_verified` and surfaced GA/IL over the new batch, so it was switched); state pages link to their 7 sell guides (was v4.G); `crawl.test.js` (each check mutation-tested); `scripts/crawl-check.mjs` live. One redirect chain remains: `http://` + slashless takes 2 hops (Cloudflare edge). tsc clean, 78 tests green. Not committed.

@@ -37,7 +37,7 @@ export function FactRow({ label, fact, render }: FactRowProps) {
           <a href={fact.source_url} target="_blank" rel="noopener noreferrer">
             {fact.source_title ?? fact.source_url}
           </a>{" "}
-          · Verified {formatDate(fact.last_verified)}
+          · Verified <time dateTime={fact.last_verified} data-verified="">{formatDate(fact.last_verified)}</time>
         </p>
       </dd>
     </div>
@@ -64,7 +64,7 @@ export function SalesCap({ value }: { value: number | "none" | SalesCapTier[] })
             <a href={t.source_url} target="_blank" rel="noopener noreferrer">
               {t.source_title ?? t.source_url}
             </a>{" "}
-            · Verified {formatDate(t.last_verified)}
+            · Verified <time dateTime={t.last_verified} data-verified="">{formatDate(t.last_verified)}</time>
           </p>
         </li>
       ))}
