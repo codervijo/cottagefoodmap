@@ -121,3 +121,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.A: 10x goal + keyword sizing
 
 > "make 10x the v3.A goal and start keyword sizing". v3.A row now carries the 10x goal (7,651 → ≈ 76,000 per 28 days). Ahrefs unusable (trial, 0 units); DataForSEO volumes via treg ($0.09, 266 keywords) + 2 SERPs ($0.0008) + GSC queries and per-category yields. `docs/keyword-sizing.md`: long tail (new foods + 50 states) ≈ 3.7x (estimate); 10x needs `<state> cottage food law` (27,630/mo covered) and national head terms (≈ 20,000/mo), a PRD §3 non-goal. Two v3.A open questions added. Not committed.
+
+## 2026-12-03 — v3.A item 1: why state pages rank ~80; v3.B placed
+
+> "commit and push, then start item 1", then "yes, add it as v3.B, commit and push, then build it". GSC: state pages rank weighted pos 79.7 on head terms. 4 SERPs (TX/FL/OH/MI) + Ahrefs free DR: DR 1.9 and 2.5 sites rank on page 1, so the page is the gap (H1 "Ohio", label H2s, no FAQ, no page date, ~850 vs 1,800–3,000 words). Diagnosis appended to `docs/keyword-sizing.md`. v3.B "state pages for head terms" inserted; old v3.B–v3.I → v3.C–v3.J.

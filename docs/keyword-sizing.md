@@ -224,3 +224,54 @@ goods shows 690 and earns a fifth as much.
 national terms (≈ 20,000/mo). PRD §3 lists the generic `[state] cottage food law` head terms as a
 non-goal, so 10x requires reversing that. The Texas SERP suggests the state terms are winnable
 (Facebook posts at 8–10); the national `cottage food permit` SERP is agency pages with local intent.
+
+## State head terms: why our state pages rank ~80
+
+Checked 2026-12-03 (v3.A item 1).
+
+**Where we are.** GSC, 2026-09-01 → 2026-11-30, state pages × queries: 134 query rows matching
+"cottage (food) law", 441 impressions, weighted average **position 79.7** (page 8). Examples:
+"cottage food law ohio" pos 80.5, "cottage food law georgia" 79.9, "cottage food law california" 92.8.
+
+**Who ranks.** SERPs for Texas, Florida, Ohio, Michigan (treg `google.serp.organic`, 4 calls):
+state agency, university extension, statute, then multi-state or niche sites, then Facebook posts.
+All four show an AI Overview citing the agency plus one or two non-agency sites.
+
+**Authority is not the blocker.** Ahrefs Domain Rating (free endpoint, 2026-12-03):
+
+| Site | DR | Ranks |
+|---|---|---|
+| cottagefoodmap.com | 1.6 | ~80 |
+| cakerybakeries.com | 1.9 | #2 "ohio cottage food law" |
+| floridacottagefoods.com | 2.5 | #6 "florida cottage food law" |
+| cottagefoodlicense.com | 12 | #5 "florida cottage food law" |
+| findhomegrown.com | 46 | #8 "ohio cottage food law" |
+| texascottagefoodlaw.com | 57 | #2 "texas cottage food law" |
+| info.mycustombakes.com | 70 | #7 Texas, #7 Ohio |
+| keepertax.com | 71 | #7 "florida cottage food law" |
+
+Two sites with DR as low as ours reach page 1, so the gap is the page.
+
+**Our state page vs. page-1 pages** (fetched 2026-12-03; words = body text, nav/header/footer removed):
+
+| | Ours (OH/FL/TX) | Page-1 multi-state pages |
+|---|---|---|
+| H1 | "Ohio" (no topic words) | "Ohio Cottage Food Law (2026): No License, No Cap" |
+| Title | "Ohio Cottage Food Law — Permits, Sales Cap, Allowed Foods" | answer + year: "Ohio Cottage Food Law 2026: No License, No Sales Cap, Labels" |
+| H2s | labels: "At a glance", "Permit details", "Caveats" | questions matching People Also Ask: "Do You Need a License to Sell Food From Home in Ohio?", "Does Ohio Have a Cottage Food Sales Limit?" |
+| FAQ + FAQPage | no | yes (cakery, findhomegrown, keepertax, cottagefoodlicense) |
+| Freshness | per-fact dates only; no page date, no `dateModified` | `dateModified` in schema, date shown in the SERP ("Nov 23, 2026") |
+| Words | ~850 | 1,800–3,000 (cakery 2,963; keepertax 2,561; findhomegrown 1,810) |
+| Topics we lack | | step-by-step "how to start", "how much can you earn" (cap), recent changes, taxes/LLC |
+
+People Also Ask on these SERPs: "Do I need a permit to sell cottage food in Florida?", "What foods fall
+under cottage law in Florida?", "Do you need a license to sell cottage food in Ohio?", "What food is not
+allowed under Ohio cottage food law?", "What are the changes to the Ohio cottage food law in 2026?",
+"Can I sell food out of my house in Michigan?". Each maps to a fact we already store and cite.
+
+**Diagnosis.** The state page doesn't present itself as the answer to "<state> cottage food law": the H1
+has no topic words, headings aren't the questions searched, there is no FAQ, no page-level freshness, and
+the body is half the length of what ranks. All of these can be fixed from cited facts (ADR-010):
+question headings and FAQ from `guide.ts` statements, title and H1 from `phrases.ts`, a visible
+"Updated" date and `dateModified` from the newest `last_verified`, and "how to start" from the facts
+(overlaps v3.G, the startup checklist). Taxes and LLC are outside the cited state data and stay out unless sourced.
