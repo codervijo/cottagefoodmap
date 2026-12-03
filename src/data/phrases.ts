@@ -18,7 +18,9 @@ export function costPhrase(state: StateLaw): string | null {
   if (f.value === "none") return "no state fee";
   if (f.value === "varies") return "fees set locally";
   if (f.value === 0) return "free to apply";
-  return `$${f.value.toLocaleString("en-US")} fee`;
+  const term = state.license_fee_term_years;
+  const fee = `$${f.value.toLocaleString("en-US")}`;
+  return term === 1 ? `${fee}/yr fee` : term ? `${fee} fee per ${term} yrs` : `${fee} fee`;
 }
 
 // Title-case variant for the license-cost guide title.
@@ -28,7 +30,9 @@ export function costTitle(state: StateLaw): string | null {
   if (f.value === "none") return "No State Fee";
   if (f.value === "varies") return "Varies Locally";
   if (f.value === 0) return "Free";
-  return `$${f.value.toLocaleString("en-US")}`;
+  const term = state.license_fee_term_years;
+  const fee = `$${f.value.toLocaleString("en-US")}`;
+  return term === 1 ? `${fee} a Year` : term ? `${fee} per ${term} Years` : fee;
 }
 
 export function capPhrase(state: StateLaw): string | null {

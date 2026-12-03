@@ -173,3 +173,12 @@ The high-volume generic head terms ("texas cottage food law") are increasingly a
 - **Action:** Home: H1 "Cottage food laws by state", computed direct answer, 7 grouped questions (FAQPage). `/foods/`: question per category with states by status, 20 × 7 grid, "any food except" states cited (ADR-016).
 - **Result:** TBD — review 2026-12-31
 - **Learning:** TBD
+
+## 2026-12-03 — v3.E: license-cost guides with fee terms + /states/ directory
+- **Status:** active
+- **Hypothesis:** License-cost guides rank on page 1 for generic cost queries ("how much does a cottage food license cost") but get no clicks; showing the fee's term, the per-year cost, where to apply, and a per-year comparison answers the cost question more completely than competitors and should earn clicks. `/states/` shared the home page's H1; as a directory it stops competing with the home page.
+- **KPI:** impressions, clicks, and avg position on `/guides/license-cost/*` and `/states/`.
+- **Baseline:** GSC 28d (2026-11-03 → 2026-11-30): license-cost guides 18 URLs, 447 imp · 3 clicks · pos 11.4; `/states/` 19 imp · 0 clicks · pos 22.9. Note: the v3.C follow-up (2026-12-03, deployed before this) already cut the guides' permit/training/cap detail.
+- **Action:** `license_fee_term_years` (ADR-017); cost over time, where to apply, per-year table column; `/states/` rebuilt as a directory with every state's cited summary and guide links, plus the 30 states not yet covered.
+- **Result:** TBD — review 2026-12-31
+- **Learning:** TBD

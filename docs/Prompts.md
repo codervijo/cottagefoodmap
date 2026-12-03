@@ -145,3 +145,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.C follow-up: permit/license-cost overlap
 
 > "commit and push, then fix the permit/license-cost overlap". Pushed the label follow-up (`05c7b1e`). The license-cost guide repeated the state page's permit details, training/inspection notes, and cap detail; the state page repeated the fee notes. Now each page owns its topic and answers the other's in one cited sentence plus a link. License-cost guides 497–600 words; their word floor lowered 500 → 450 (documented in crawl.test.js). New state-pages test checks both directions (mutation-tested). tsc clean, 232 tests green. Not committed.
+
+## 2026-12-03 — v3.E: license-cost guides + states directory
+
+> "fix the thin license-cost guides and states hub". Placed as v3.E (former v3.E–v3.L → v3.F–v3.M). The cited data has little cost content beyond each fee and its notes, so the guides gained what the data supports: fee terms (`license_fee_term_years`, restated from cited notes; closes the "fee term not stored" refactor), cost over time, where to apply, and per-year comparison. No-fee guides stay short. `/states/` had the home page's H1; now a directory with each state's cited summary, guide links, and the uncovered states. ADR-017; growth entry. tsc clean, 238 tests green. Not committed.

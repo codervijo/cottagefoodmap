@@ -49,6 +49,7 @@ export const pennsylvania: StateLaw = {
     last_verified: VERIFIED,
     notes: "$35 per food establishment per year; PDA lists $35 for registration and $35 for annual renewal. A retail food license for farmers market stands selling pre-packaged, shelf-stable items is fee-exempt but still requires licensing and inspection.",
   },
+  license_fee_term_years: 1, // license_cost_usd notes: "$35 per food establishment per year"
   sales_cap_usd_annual: {
     value: "none",
     source_url: PA_STATUTE,

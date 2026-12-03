@@ -50,6 +50,7 @@ export const washington: StateLaw = {
     last_verified: VERIFIED,
     notes: "$355 for a two-year permit, nonrefundable once received. By statute and rule the fee is made up of a $75 public health review fee, a $30 processing fee, and a $125 inspection fee for each annual inspection (RCW 69.22.030(1), 69.22.040(3); WAC 16-149-060(2)); WSDA's 2025 overview says the fee changed in July 2023 from $230 a year to $355 every two years. A failed opening inspection costs $125 for a re-inspection.",
   },
+  license_fee_term_years: 2, // license_cost_usd notes: "$355 for a two-year permit"
   sales_cap_usd_annual: {
     value: 35000,
     source_url: WA_STATUTE,

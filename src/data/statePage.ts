@@ -174,7 +174,9 @@ export function titleAnswer(state: StateLaw): string {
   if (!isUnverified(p)) parts.push(p.value ? "Permit Needed" : "No Permit");
   const f = state.license_cost_usd;
   if (!isUnverified(f)) {
-    parts.push(f.value === "none" || f.value === 0 ? "No Fee" : f.value === "varies" ? "Local Fees" : `$${f.value.toLocaleString("en-US")} Fee`);
+    const term = state.license_fee_term_years;
+    const fee = typeof f.value === "number" ? `$${f.value.toLocaleString("en-US")}${term === 1 ? "/yr" : term ? `/${term}-yr` : ""} Fee` : "";
+    parts.push(f.value === "none" || f.value === 0 ? "No Fee" : f.value === "varies" ? "Local Fees" : fee);
   }
   const c = state.sales_cap_usd_annual;
   if (!isUnverified(c)) {

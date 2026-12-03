@@ -1,6 +1,6 @@
 # Architecture — cottagefoodmap.com
 
-Status as of v3.D (2026-12-03). Roadmap and phases live in `docs/prd.md`.
+Status as of v3.E (2026-12-03). Roadmap and phases live in `docs/prd.md`.
 
 ## 1. Overview
 
@@ -78,11 +78,11 @@ src/data/phrases.ts ───┘                                            dist
 | Route | Source | Count |
 |---|---|---|
 | `/` | `pages/index.astro` (own head tags, not `Seo.astro`). v3.D: H1 "Cottage food laws by state"; computed direct answer; 7 questions grouping the covered states by a cited fact (permit, fee, cap, online in-state, shipping, training, inspection), each state linked; FAQPage from the same groups; food counts | 1 |
-| `/states/`, `/states/<state>/` | `pages/states/`. State page (v3.B): H1 "<State> Cottage Food Law"; title carries the answer (permit, fee, cap); cited direct answer; "Facts last verified" date; At a glance; 7 question H2s (permit, allowed, prohibited, cap, channels, labels, training) whose answers are the FAQPage; links to the 7 "can I sell" guides; ordered start steps; `Article` JSON-LD with `dateModified`; a checked state image + its `ImageObject` JSON-LD on 19 of 20 (not WI) | 1 + 20 |
+| `/states/`, `/states/<state>/` | `pages/states/`. `/states/` (v3.E): state directory (H1 "State-by-state cottage food law directory"): filter island with one cited-fact summary per state + links to its license-cost and label guides; the states not yet covered. State page (v3.B): H1 "<State> Cottage Food Law"; title carries the answer (permit, fee, cap); cited direct answer; "Facts last verified" date; At a glance; 7 question H2s (permit, allowed, prohibited, cap, channels, labels, training) whose answers are the FAQPage; links to the 7 "can I sell" guides; ordered start steps; `Article` JSON-LD with `dateModified`; a checked state image + its `ImageObject` JSON-LD on 19 of 20 (not WI) | 1 + 20 |
 | `/compare/` | `pages/compare.astro` — 7 columns × every state; each cell cites its Fact (tiers cite each tier); column summaries counted from verified facts | 1 |
 | `/foods/`, `/foods/<food>/` | `pages/foods/`. `/foods/` (v3.D): H1 "What foods can you sell as cottage food?"; per category, states grouped by status linking to their "can I sell" guides (FAQPage); food × state grid; states that allow any food except a prohibited list, cited | 1 + 7 |
 | `/guides/` | `pages/guides/index.astro` | 1 |
-| `/guides/license-cost/<state>/` | title/description include the cost answer | 20 |
+| `/guides/license-cost/<state>/` | Fee answer + notes; v3.E: cost over time (per-year, computed from fee and term), who issues it and the state's official agency pages; permit/training/cap in one cited sentence each, linking the state page; fee table with term and per-year columns | 20 |
 | `/guides/labeling/<state>/` | v3.C: H1 "<State> cottage food label requirements"; required statement quoted; every label line as a printable checklist; 10 item questions (the FAQPage), each answered by the state's matching lines verbatim or "don't list", plus a computed cross-state count; "other rules" for unmatched lines; comparison table | 20 |
 | `/guides/sell/<food>/<state>/` | title ends with `STATUS_ANSWER`; description adds permit · fee · cap; matched list items, list notes, other notes naming the food, Q&A (permit, fee, cap, channels, training/inspection) with FAQPage, label lines naming the food, links to the state's other 6 food guides — every statement cited | 140 |
 | `/about/` | | 1 |
@@ -250,6 +250,12 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   case in ADR-010: every name links to the page that shows the source, unverified facts form their own
   group, and "Not addressed" channels are never folded into "No". The questions double as the FAQPage.
 
+- **ADR-017 (v3.E) — A fee's term is data, restated from its cited notes.** `license_fee_term_years` is
+  not a separate Fact: it repeats what the `license_cost_usd` notes say ("valid for two years",
+  "$355 for a two-year permit", "per year") and shares that citation; a test checks the notes state the
+  period. Per-year figures are computed (fee ÷ term), shown as such. `/states/` became a directory, so it
+  no longer shares the home page's "cottage food laws by state" H1.
+
 ## 7. Tracked refactors
 
 - **Text-based food matching.** Status still depends on list wording. v1.D narrowed matching to
@@ -273,9 +279,9 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   packaged for sale at a farmers market"); the product itself is still a claim, which ADR-012 covers.
 - **Label rules are free text.** v3.C classifies `labeling_requirements` lines by regex (ADR-015).
   Candidate fix: store label items as structured fields (item, required/conditional, wording, type
-  size) with their own citations; v3.J/v3.L (label checklist, label image) would need the same.
-- **Fee term not stored.** `license_cost_usd` is a bare number; NJ ($100) and WA ($355) are per two
-  years, stated only in notes. The license-cost fee table shows the number without the term.
+  size) with their own citations; v3.K/v3.M (label checklist, label image) would need the same.
+- ~~**Fee term not stored.**~~ Resolved in v3.E: `license_fee_term_years` (NJ 2, WA 2, PA 1) restates the
+  cited `license_cost_usd` notes; statements, titles, and the fee table show the term and a per-year cost.
 
 ## 8. Known issues
 

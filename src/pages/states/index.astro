@@ -1,21 +1,46 @@
 ---
+// v3.E: /states/ is the state directory (the home page answers "cottage food laws by state").
+// Each row is a summary of cited facts (phrases.ts) linking to the state page, which shows the
+// citations, and to that state's guides.
 import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/Seo.astro";
 import RecentlyReviewed from "../../components/RecentlyReviewed.astro";
 import { StatesList } from "../../components/StatesList.tsx";
 import { STATES } from "../../data/states";
+import { notYetCovered } from "../../data/hubs";
+
+const missing = notYetCovered();
 ---
 <Layout>
   <Seo
     slot="head"
-    title="Cottage Food Laws by State — Cottage Food Law /US"
-    description="Browse and filter cottage food laws by state: permit requirements, sales caps, online sales, and allowed foods."
+    title={`Cottage Food Law Directory: ${STATES.length} States at a Glance`}
+    description={`Each covered state's cottage food program in one line: permit, fee, sales cap, online orders. Links to every state's law, license cost, and label guides.`}
     path="/states/"
+    crumb="States"
   />
 
-  <StatesList states={STATES} client:load />
+  <div class="container-prose py-10">
+    <p class="citation">{STATES.length} of 50 states covered</p>
+    <h1 class="font-serif text-3xl md:text-4xl">State-by-state cottage food law directory</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed">
+      Every state this site covers, with its program's permit, fee, sales cap, and online-order rules in
+      one line. Open a state for the full rules with a citation on every fact, or go straight to its
+      license cost or label guide.
+    </p>
 
-  <div class="container-prose pb-10">
-    <RecentlyReviewed />
+    <StatesList states={STATES} client:load />
+
+    {missing.length > 0 && (
+      <section class="mt-10" data-not-covered>
+        <h2 class="font-serif text-2xl">Not yet covered ({missing.length})</h2>
+        <p class="mt-2 text-sm text-muted-foreground">
+          These states are on the list to add. Until then, check the state's agriculture or health department.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed">{missing.join(", ")}.</p>
+      </section>
+    )}
+
+    <RecentlyReviewed class="mt-10" />
   </div>
 </Layout>

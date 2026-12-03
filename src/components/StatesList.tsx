@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import type { StateLaw } from "../data/schema";
 import { isUnverified } from "../data/schema";
-import { capAmounts, capLabel } from "../data/format";
+import { capAmounts, channelLabel, formatDate } from "../data/format";
+import { capPhrase, costPhrase, permitPhrase, joinPhrases } from "../data/phrases";
 
 export function StatesList({ states }: { states: StateLaw[] }) {
   const [q, setQ] = useState("");
@@ -50,14 +51,13 @@ export function StatesList({ states }: { states: StateLaw[] }) {
   }, [states, q, permit, online, capBand, foodQ]);
 
   return (
-    <div className="container-prose py-10">
-      <p className="citation">{states.length} states</p>
-      <h1 className="font-serif text-3xl md:text-4xl">Cottage Food Laws by State</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">
-        Filter by permit requirements, online sales, sales cap, or by an allowed food.
+    <div className="py-4">
+      <h2 className="font-serif text-2xl">Filter the {states.length} covered states</h2>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Narrow the list by permit, online orders, sales cap, or a food on the state's allowed list.
       </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-3 rounded border border-border bg-card p-4 md:grid-cols-5">
+      <div className="mt-4 grid grid-cols-1 gap-3 rounded border border-border bg-card p-4 md:grid-cols-5">
         <Field label="Search state">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Texas" className="input" />
         </Field>
@@ -102,17 +102,15 @@ export function StatesList({ states }: { states: StateLaw[] }) {
                 </span>
               </div>
             </a>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {isUnverified(s.permit_required)
-                ? "Permit: unverified"
-                : s.permit_required.value
-                  ? "Permit required"
-                  : "No state permit"}{" · "}
-              {isUnverified(s.sales_cap_usd_annual)
-                ? "Cap: unverified"
-                : s.sales_cap_usd_annual.value === "none"
-                  ? "No sales cap"
-                  : `Cap ${capLabel(s.sales_cap_usd_annual.value)}`}
+            <p className="mt-1 text-sm">
+              {joinPhrases([permitPhrase(s), costPhrase(s), capPhrase(s)]) || "Unverified."}{" "}
+              Online orders in {s.name}:{" "}
+              {isUnverified(s.sales_channels) ? "unverified" : channelLabel(s.sales_channels.value.online_in_state).toLowerCase()}.
+            </p>
+            <p className="mt-1 text-sm">
+              <a href={`/guides/license-cost/${s.slug}/`}>License cost</a>{" · "}
+              <a href={`/guides/labeling/${s.slug}/`}>Label requirements</a>{" · "}
+              <span className="citation">Reviewed {formatDate(s.last_reviewed)}</span>
             </p>
           </li>
         ))}

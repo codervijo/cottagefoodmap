@@ -121,3 +121,13 @@ export const foodAnswerText = (food: FoodCategory, states: StateLaw[] = STATES):
 export const allowAllExceptStates = (states: StateLaw[] = STATES) => states.filter((s) => s.allows_all_except_prohibited);
 
 export { FOODS };
+
+// The 50 states, for listing the ones not yet covered (a site-coverage fact, not a law fact).
+export const US_STATES = [
+  "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia",
+  "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland",
+  "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey",
+  "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina",
+  "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming",
+];
+export const notYetCovered = (states: StateLaw[] = STATES) => US_STATES.filter((n) => !states.some((s) => s.name === n));

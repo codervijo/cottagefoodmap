@@ -45,6 +45,9 @@ export interface StateLaw {
   permit_required: Fact<boolean>;
   permit_details: Fact<string>;
   license_cost_usd: Fact<number | "varies" | "none">;
+  // Years one numeric fee covers (v3.E). Restates the license_cost_usd notes, so it shares that
+  // Fact's citation; set only where those notes state the period.
+  license_fee_term_years?: number;
   sales_cap_usd_annual: Fact<number | "none" | SalesCapTier[]>;
   sales_cap_notes?: Fact<string>;
   // true when the law allows any food except those listed as prohibited (e.g. Texas

@@ -45,6 +45,9 @@ export function costStatement(state: StateLaw): Cited | null {
     if (v === "none") return `${state.name} does not charge a state cottage food license fee.`;
     if (v === "varies") return `${state.name} sets cottage food fees at the local level, so they vary by jurisdiction.`;
     if (v === 0) return `${state.name}'s cottage food permit or exemption is free.`;
+    const term = state.license_fee_term_years;
+    if (term === 1) return `${state.name} charges ${usd(v)} a year for a cottage food license.`;
+    if (term) return `${state.name} charges ${usd(v)} for a cottage food permit that lasts ${term === 2 ? "two" : term} years.`;
     return `${state.name} charges ${usd(v)} for a cottage food license.`;
   });
 }

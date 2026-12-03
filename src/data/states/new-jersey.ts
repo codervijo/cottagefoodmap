@@ -57,6 +57,7 @@ export const newJersey: StateLaw = {
     last_verified: VERIFIED,
     notes: "$100 nonrefundable application fee; renewal is also $100. The permit is valid for two years. Adding products to an existing permit requires a new application and another $100 fee (NJDOH FAQ). The required Food Protection Manager course is offered by outside accredited organizations; its cost is not set by NJDOH.",
   },
+  license_fee_term_years: 2, // license_cost_usd notes: "The permit is valid for two years."
   sales_cap_usd_annual: {
     value: 50000,
     source_url: NJ_RULES,
