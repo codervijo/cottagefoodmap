@@ -63,8 +63,9 @@ export function stateQuestions(state: StateLaw): StateQuestion[] {
         detailsOf(state),
         factNotes(state.permit_required),
         factNotes(state.permit_details),
+        // Fee in one sentence; the fee's notes (terms, renewals, other licenses' fees) and the fee
+        // comparison live on the license-cost guide, linked from this section.
         costStatement(state),
-        factNotes(state.license_cost_usd),
         agencyStatement(state),
       ]),
     },

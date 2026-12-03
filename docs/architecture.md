@@ -231,7 +231,9 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   newest verification date shown on the page (ADR-013), never a build date. Start steps restate one fact
   each. Taxes and LLC advice, which page-1 competitors cover, stay out: no cited source in the data.
   The label question gives only the requirement count and the required statement and links the labeling
-  guide (v3.C), so the two pages don't carry the same list and compete for label queries.
+  guide (v3.C), so the two pages don't carry the same list and compete for label queries. Likewise the
+  license-cost guide holds the fee notes and comparison; the state page gives the fee in one sentence and
+  links it, and the guide answers permit, training, and cap in one sentence each and links back.
 
 - **ADR-015 (v3.C) — Label items are matched, never paraphrased.** The labeling data is one list of
   free-text lines per state. `labeling.ts` matches lines to 10 common items with regexes; the guide shows

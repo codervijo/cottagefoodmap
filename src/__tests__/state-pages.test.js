@@ -53,6 +53,19 @@ describe.skipIf(!built)('state pages target "<state> cottage food law" (dist/)',
       for (const l of labelLines(s).filter((l) => !isStatementLine(l))) expect(text, l).not.toContain(l);
     });
 
+    it(`${s.slug}: permit question gives the fee in one sentence and links the license-cost guide; the guide doesn't repeat permit, training, or cap details`, () => {
+      const dec = (h) => h.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+      const sec = dec(all.get(path).html.match(/<section[^>]*id="permit"[\s\S]*?<\/section>/)?.[0] ?? '');
+      expect(sec).toContain(`href="/guides/license-cost/${s.slug}/"`);
+      const feeNotes = s.license_cost_usd.notes;
+      if (feeNotes) expect(sec).not.toContain(feeNotes);
+      const guide = dec(all.get(`/guides/license-cost/${s.slug}/`).html);
+      expect(guide).toContain(`href="/states/${s.slug}/"`);
+      for (const f of [s.permit_details.value, s.permit_details.notes, s.permit_required.notes, s.training_required.notes, s.inspection_required.notes, s.sales_cap_usd_annual.notes]) {
+        if (typeof f === 'string' && f.length > 40) expect(guide).not.toContain(f);
+      }
+    });
+
     it(`${s.slug}: direct answer, start steps, and lists each carry a citation`, () => {
       const p = all.get(path);
       const answer = p.html.match(/data-direct-answer>([\s\S]*?)<\/div>\s*<div class="mt-4">/)[1];

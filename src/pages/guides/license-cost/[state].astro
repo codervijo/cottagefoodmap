@@ -9,7 +9,7 @@ import { FOODS } from "../../../data/foods";
 import { isUnverified } from "../../../data/schema";
 import { costTitle, joinPhrases, permitPhrase } from "../../../data/phrases";
 import {
-  capDetail, capStatements, compact, costStatement, factNotes, inspectionStatement,
+  capStatements, compact, costStatement, factNotes, inspectionStatement,
   permitStatement, trainingStatement, type QA,
 } from "../../../data/guide";
 
@@ -22,27 +22,13 @@ const cost = state.license_cost_usd;
 const answer = costStatement(state);
 const titleAnswer = costTitle(state);
 
-const permitDetails = state.permit_details;
+// The other requirements, one cited sentence each: how the permit works, training and inspection
+// details, and the cap's notes are on the state page (linked below), so the two pages don't repeat
+// each other.
 const qas: QA[] = [
-  {
-    q: `Does ${state.name} require a cottage food permit?`,
-    a: compact([
-      permitStatement(state),
-      factNotes(state.permit_required),
-      isUnverified(permitDetails) ? null : { text: permitDetails.value, cite: permitDetails },
-      factNotes(permitDetails),
-    ]),
-  },
-  {
-    q: `Do I need training or a home inspection in ${state.name}?`,
-    a: compact([
-      trainingStatement(state),
-      factNotes(state.training_required),
-      inspectionStatement(state),
-      factNotes(state.inspection_required),
-    ]),
-  },
-  { q: `Is there a sales cap in ${state.name}?`, a: [...capStatements(state), ...capDetail(state)] },
+  { q: `Does ${state.name} require a cottage food permit?`, a: compact([permitStatement(state)]) },
+  { q: `Do I need training or a home inspection in ${state.name}?`, a: compact([trainingStatement(state), inspectionStatement(state)]) },
+  { q: `Is there a sales cap in ${state.name}?`, a: capStatements(state) },
 ];
 
 // Fee comparison across every covered state, each row cited to its own source.
@@ -78,6 +64,10 @@ const charged = verified.length - noFee - local;
     )}
 
     <QaSection heading={`What else ${state.name} requires`} qas={qas} />
+    <p class="mt-4" data-state-link>
+      How the permit, training, inspection, and sales cap work in {state.name}:{" "}
+      <a href={`/states/${state.slug}/`}>{state.name} cottage food law</a>
+    </p>
 
     <section class="mt-10">
       <h2 class="font-serif text-2xl">Cottage food fees in other states</h2>

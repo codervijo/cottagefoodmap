@@ -141,3 +141,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.C follow-up: state/labeling overlap
 
 > "commit and push, then fix the state/labeling overlap". Pushed v3.D (`76064ce`). The state page's label question repeated the full label list and notes that the labeling guide carries. Now it states the requirement count and the required statement, then links the labeling guide; the start step points to the guide's checklist. Recorded on the v3.C row (a fix to that phase's scope) and in ADR-014. New state-pages test: no non-statement label line in the state page's label section (mutation-tested). tsc clean, 212 tests green. Not committed.
+
+## 2026-12-03 — v3.C follow-up: permit/license-cost overlap
+
+> "commit and push, then fix the permit/license-cost overlap". Pushed the label follow-up (`05c7b1e`). The license-cost guide repeated the state page's permit details, training/inspection notes, and cap detail; the state page repeated the fee notes. Now each page owns its topic and answers the other's in one cited sentence plus a link. License-cost guides 497–600 words; their word floor lowered 500 → 450 (documented in crawl.test.js). New state-pages test checks both directions (mutation-tested). tsc clean, 232 tests green. Not committed.

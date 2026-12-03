@@ -19,7 +19,9 @@ const MIN_WORDS = [
   [/^\/states\/[^/]+\/$/, 600],
   [/^\/foods\/[^/]+\/$/, 800],
   [/^\/compare\/$/, 800],
-  [/^\/guides\/license-cost\/[^/]+\/$/, 500],
+  // 450 since the v3.C follow-up: permit, training, and cap detail moved to the state page; the guide
+  // keeps the fee answer, fee notes, and the cited fee table (497–600 words).
+  [/^\/guides\/license-cost\/[^/]+\/$/, 450],
   [/^\/guides\/labeling\/[^/]+\/$/, 200],
   [/^\/guides\/sell\/[^/]+\/[^/]+\/$/, 150],
   [/^\/about\/$/, 120],
