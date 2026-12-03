@@ -155,3 +155,12 @@ The high-volume generic head terms ("texas cottage food law") are increasingly a
 - **Action:** Rebuilt the state page template (ADR-014): H1 and answer-first title, cited direct answer, 7 question sections that are the FAQPage, start steps, `Article` + `dateModified`. Body ≈ 1,100–1,900 words.
 - **Result:** TBD — review 2026-12-31
 - **Learning:** TBD
+
+## 2026-12-03 — v3.C: labeling guides, item by item
+- **Status:** active
+- **Hypothesis:** The labeling guides were thin (203–473 words; FAQ answers were single bare lines) and rank pos 22–33 with no clicks. A checklist, the exact required statement, one cited answer per label item, and a cross-state comparison make them worth landing on and should move them up for "<state> cottage food label requirements" and item queries ("texas ingredient label requirements").
+- **KPI:** impressions, clicks, and avg position on `/guides/labeling/*`; position of label queries on those pages.
+- **Baseline:** GSC 28d (2026-11-03 → 2026-11-30): 17 labeling URLs with impressions, 205 imp · 1 click · 0.5% CTR · pos 22.3. GSC 90d (2026-09-01 → 2026-11-30): "texas ingredient label requirements" 69 imp at pos 77.3 (on `/states/texas/`). Search demand: "cottage food label template" 260/mo, "cottage food labeling requirements" 140, "cottage food label requirements" 140 (DataForSEO, 2026-12-03).
+- **Action:** Rebuilt the labeling template (ADR-015): checklist, quoted statement, 10 item questions as the FAQPage, cross-state counts, other rules. 684–1,005 words.
+- **Result:** TBD — review 2026-12-31
+- **Learning:** TBD

@@ -1,6 +1,6 @@
 # Architecture — cottagefoodmap.com
 
-Status as of v3.B (2026-12-03). Roadmap and phases live in `docs/prd.md`.
+Status as of v3.C (2026-12-03). Roadmap and phases live in `docs/prd.md`.
 
 ## 1. Overview
 
@@ -34,6 +34,7 @@ src/data/phrases.ts ───┘                                            dist
 | `src/layouts/Layout.astro` | HTML shell, header nav, footer disclaimer, site-wide `WebSite` JSON-LD, `og:image` (`/og.png`), GA4 (only when `PUBLIC_GA_ID` is set at build) |
 | `src/components/Seo.astro` | Per-page `<title>`, description, canonical (forced trailing slash), Open Graph, BreadcrumbList JSON-LD (Home › section index › page; `crumb` prop names the page) |
 | `src/data/statePage.ts` | State page content (v3.B): `directAnswer`, `stateQuestions` (question sections that double as the FAQ), `startSteps`, `titleAnswer`, `stateFaqJsonLd`, `newestShownDate` |
+| `src/data/labeling.ts` | Labeling guides (v3.C): `LABEL_ITEMS` (10 common label items, each with a line matcher and question), `linesFor`, `otherLines`, `statesListing` (cross-state counts), `isStatementLine` |
 | `src/components/StateGlance.tsx` | React: "At a glance" fact table on the state page (values + citations; notes live in the question sections) |
 | `src/components/StatesList.tsx` | React island (`client:load`) on `/states/` — client-side filtering |
 | `src/components/Fact.tsx` | React: renders one `Fact<T>` with source link and verified date |
@@ -81,7 +82,7 @@ src/data/phrases.ts ───┘                                            dist
 | `/foods/`, `/foods/<food>/` | `pages/foods/` | 1 + 7 |
 | `/guides/` | `pages/guides/index.astro` | 1 |
 | `/guides/license-cost/<state>/` | title/description include the cost answer | 20 |
-| `/guides/labeling/<state>/` | | 20 |
+| `/guides/labeling/<state>/` | v3.C: H1 "<State> cottage food label requirements"; required statement quoted; every label line as a printable checklist; 10 item questions (the FAQPage), each answered by the state's matching lines verbatim or "don't list", plus a computed cross-state count; "other rules" for unmatched lines; comparison table | 20 |
 | `/guides/sell/<food>/<state>/` | title ends with `STATUS_ANSWER`; description adds permit · fee · cap; matched list items, list notes, other notes naming the food, Q&A (permit, fee, cap, channels, training/inspection) with FAQPage, label lines naming the food, links to the state's other 6 food guides — every statement cited | 140 |
 | `/about/` | | 1 |
 | `404.html` | `pages/404.astro` — noindex, not in sitemap | 1 |
@@ -229,6 +230,15 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   newest verification date shown on the page (ADR-013), never a build date. Start steps restate one fact
   each. Taxes and LLC advice, which page-1 competitors cover, stay out: no cited source in the data.
 
+- **ADR-015 (v3.C) — Label items are matched, never paraphrased.** The labeling data is one list of
+  free-text lines per state. `labeling.ts` matches lines to 10 common items with regexes; the guide shows
+  the matching line verbatim under each item, so a reader sees exactly what the source says, and an
+  unmatched item reads "<State>'s cited label rules don't list it" (ADR-006), never "not required".
+  Lines no item matches are shown as "other rules", so every line appears. Mismatches found while
+  building (AZ's website address, GA's verbal disclosure, NJ's quoted "New Jersey", TX's operation name)
+  are regression tests in `labeling.test.js`. A structured per-item label schema would remove the
+  regexes; tracked below.
+
 ## 7. Tracked refactors
 
 - **Text-based food matching.** Status still depends on list wording. v1.D narrowed matching to
@@ -250,6 +260,9 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   text (e.g. "Homemade pecan pie in a package"), or takes the product from the state data.
   Resolved 2026-11-03: the regenerated `description` and `caption` are neutral ("Homemade pecan pie
   packaged for sale at a farmers market"); the product itself is still a claim, which ADR-012 covers.
+- **Label rules are free text.** v3.C classifies `labeling_requirements` lines by regex (ADR-015).
+  Candidate fix: store label items as structured fields (item, required/conditional, wording, type
+  size) with their own citations; v3.I/v3.K (label checklist, label image) would need the same.
 - **Fee term not stored.** `license_cost_usd` is a bare number; NJ ($100) and WA ($355) are per two
   years, stated only in notes. The license-cost fee table shows the number without the term.
 

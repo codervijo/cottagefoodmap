@@ -129,3 +129,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.B: state pages for head terms
 
 > "yes, add it as v3.B, commit and push, then build it". Docker isn't reachable from this session and `dist/`/`node_modules` are root-owned, so builds and tests ran in a scratch copy (Node 20, Vite cache redirected, `vitest --configLoader runner`). New `src/data/statePage.ts`; state page rewritten in Astro (React `StateDetail` → `StateGlance` for the fact table). Fixed `permitPhrase` ("state permit" for MA/IL local permits). `state-pages.test.js` mutation-tested. tsc clean, 158 tests green. ADR-014; growth entry (baseline pos 79.7). Not committed.
+
+## 2026-12-03 — v3.C: labeling guides
+
+> "commit and push, then fix the thin labeling guides". Pushed v3.B (`dee88ca`). Placed the fix as v3.C (former v3.C–v3.J → v3.D–v3.K). New `src/data/labeling.ts` matches each state's label lines to 10 items; four misclassifications found and fixed (AZ website address, GA verbal disclosure, NJ quoted "New Jersey", TX operation name), kept as regression tests. Labeling guides 684–1,005 words. ADR-015; growth entry. tsc clean, 188 tests green. Not committed.

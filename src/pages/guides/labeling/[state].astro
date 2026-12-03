@@ -1,72 +1,149 @@
 ---
+// v3.C: labeling guide, item by item. Every statement is a state label line quoted verbatim (with
+// the labeling Fact's citation), a definition of what the page shows, or a count computed from the
+// cited data (ADR-010). The item questions double as the FAQ (FAQPage built from the same objects).
 import Layout from "../../../layouts/Layout.astro";
 import Seo from "../../../components/Seo.astro";
 import Disclaimer from "../../../components/Disclaimer.astro";
 import Cite from "../../../components/guide/Cite.astro";
 import CitedList from "../../../components/guide/CitedList.astro";
-import QaSection from "../../../components/guide/QaSection.astro";
 import { STATES } from "../../../data/states";
 import { FOODS } from "../../../data/foods";
 import { isUnverified } from "../../../data/schema";
-import { factNotes, foodLabelLines, type Cited, type QA } from "../../../data/guide";
+import { factNotes, faqJsonLd, foodLabelLines, type Cited, type QA } from "../../../data/guide";
+import { LABEL_ITEMS, isStatementLine, labelLines, linesFor, otherLines, statesListing, statesWithLabelData } from "../../../data/labeling";
 
 export function getStaticPaths() {
   return STATES.map((state) => ({ params: { state: state.slug }, props: { state } }));
 }
 
 const { state } = Astro.props;
+const n = state.name;
 const lab = state.labeling_requirements;
-const lines = isUnverified(lab) ? [] : lab.value;
+const lines = labelLines(state);
 const notes = factNotes(lab);
+const total = statesWithLabelData().length;
+const statement = lines.filter(isStatementLine);
 
-// Questions asked only when the state's cited label rules address them; the answer is the
-// matching requirement lines verbatim.
-const linesMatching = (re: RegExp): Cited[] =>
-  isUnverified(lab) ? [] : lines.filter((l) => re.test(l)).map((l) => ({ text: l, cite: lab }));
-const qas: QA[] = [
-  { q: `What statement has to be printed on a ${state.name} cottage food label?`, a: linesMatching(/["“]/) },
-  { q: `Does a ${state.name} cottage food label need allergen information?`, a: linesMatching(/allergen/i) },
-  { q: `Do ${state.name} cottage foods need a nutrition facts panel?`, a: linesMatching(/nutrition/i) },
-  { q: `Can I use a sign instead of a label in ${state.name}?`, a: linesMatching(/\bsign\b/i) },
-];
+const verbatim = (ls: string[]): Cited[] => (isUnverified(lab) ? [] : ls.map((l) => ({ text: l, cite: lab })));
 
+// One question per label item: the state's matching lines verbatim, then a computed comparison.
+const items = isUnverified(lab)
+  ? []
+  : LABEL_ITEMS.map((item) => {
+      const own = linesFor(state, item);
+      const k = statesListing(item).length;
+      const compare: Cited = !own.length
+        ? { text: `${n}'s cited label rules don't list ${item.phrase}; ${k} of the ${total} covered states' rules do.`, cite: lab }
+        : k === total
+          ? { text: `All ${total} covered states' cited label rules list ${item.phrase}, ${n} included.`, cite: lab }
+          : { text: `${n} is one of ${k} of the ${total} covered states whose cited label rules list ${item.phrase}.`, cite: lab };
+      return { item, own, k, qa: { q: item.question(n), a: [...verbatim(own), compare] } as QA };
+    });
+const faq = faqJsonLd(items.map((x) => x.qa));
+const others = otherLines(state);
 const byFood = FOODS.map((f) => ({ food: f, lines: foodLabelLines(state, f) })).filter((x) => x.lines.length > 0);
+
+const title = `${n} Cottage Food Label Requirements (Checklist)`;
+const description = `What a ${n} cottage food label must show: ${lines.length} rules from official sources as a checklist${statement.length ? ", the exact required statement," : ""} and how ${n} compares.`;
 ---
 <Layout>
   <Seo
     slot="head"
-    title={`Cottage Food Labeling Requirements in ${state.name}`}
-    description={`The ${lines.length} label requirements for cottage food sold in ${state.name}, with the official source for each.`}
+    title={title}
+    description={description}
     path={`/guides/labeling/${state.slug}/`}
-    crumb={`Labeling in ${state.name}`}
+    crumb={`Labeling in ${n}`}
     ogType="article"
   />
+  {faq && <script slot="head" type="application/ld+json" set:html={JSON.stringify(faq)} />}
 
   <article class="container-prose py-10">
     <p class="citation">Guide · Labeling</p>
-    <h1 class="font-serif text-3xl md:text-4xl">Cottage food labeling requirements in {state.name}</h1>
-    <div class="mt-3"><Disclaimer /></div>
+    <h1 class="font-serif text-3xl md:text-4xl">{n} cottage food label requirements</h1>
 
     {isUnverified(lab) ? (
-      <p class="mt-6">Unverified. See the official {state.name} agency for current label rules.</p>
+      <p class="mt-6">Unverified. See the official {n} agency for current label rules.</p>
     ) : (
-      <section>
-        <p class="mt-6 text-lg">
-          {state.name}'s cited rules list {lines.length} labeling requirements for cottage food:
-        </p>
-        <ol class="mt-4 list-decimal space-y-1 pl-5">
-          {lines.map((l) => <li>{l}</li>)}
-        </ol>
-        <p class="mt-2"><Cite cite={lab} /></p>
-        {notes && <CitedList items={[notes]} />}
-      </section>
-    )}
+      <>
+        <div class="mt-4 text-lg" data-direct-answer>
+          <p class="leading-relaxed">
+            {n}'s cited rules set {lines.length} labeling requirements for cottage food{statement.length ? ", including a required statement about where the food was made" : ""}.
+            Each of {n}'s rules is quoted below as the official source states it.
+          </p>
+          {statement.length > 0 && (
+            <div class="mt-4 border-l-4 border-primary pl-4" data-required-statement>
+              <CitedList items={verbatim(statement)} />
+            </div>
+          )}
+        </div>
+        <div class="mt-4"><Disclaimer /></div>
 
-    <QaSection heading={`${state.name} label questions`} qas={qas} />
+        <section class="mt-10" data-checklist>
+          <h2 class="font-serif text-2xl">{n} label checklist</h2>
+          <p class="mt-2 text-sm text-muted-foreground">Every line from {n}'s cited label rules, in the source's order. Print it and tick each line against your label.</p>
+          <ul class="mt-4 space-y-2">
+            {lines.map((l) => (
+              <li class="flex gap-3"><span aria-hidden="true">☐</span><span>{l}</span></li>
+            ))}
+          </ul>
+          <p class="mt-2"><Cite cite={lab} /></p>
+          {notes && <CitedList items={[notes]} />}
+        </section>
+
+        <section class="mt-10" data-label-items>
+          <h2 class="font-serif text-2xl">{n} label rules, item by item</h2>
+          <p class="mt-2 text-sm text-muted-foreground">
+            For each item, the matching line from {n}'s rules. "Don't list" means the cited sources are silent on it, not that it is banned or optional; federal labeling rules may still apply.
+          </p>
+          {items.map(({ qa, own }) => (
+            <div class="mt-6" data-item>
+              <h3 class="font-serif text-lg">{qa.q}</h3>
+              <CitedList items={qa.a} />
+            </div>
+          ))}
+        </section>
+
+        {others.length > 0 && (
+          <section class="mt-10">
+            <h2 class="font-serif text-2xl">Other {n} label and display rules</h2>
+            <ul class="mt-3 list-disc space-y-1 pl-5">
+              {others.map((l) => <li>{l}</li>)}
+            </ul>
+            <p class="mt-1"><Cite cite={lab} /></p>
+          </section>
+        )}
+
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl">How {n} compares</h2>
+          <p class="mt-2 text-sm text-muted-foreground">{n} next to the cited label rules of all {total} covered states.</p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-rule text-left">
+                  <th class="py-2 pr-4">Label item</th>
+                  <th class="py-2 pr-4">{n}</th>
+                  <th class="py-2">States that list it</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map(({ item, own, k }) => (
+                  <tr class="border-b border-rule">
+                    <td class="py-2 pr-4">{item.name}</td>
+                    <td class="py-2 pr-4">{own.length ? "Listed" : "Not listed"}</td>
+                    <td class="py-2">{k} of {total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </>
+    )}
 
     {byFood.length > 0 && (
       <section class="mt-10">
-        <h2 class="font-serif text-2xl">Label rules for specific foods in {state.name}</h2>
+        <h2 class="font-serif text-2xl">Label rules for specific foods in {n}</h2>
         {byFood.map(({ food, lines: fl }) => (
           <div class="mt-4">
             <h3 class="font-serif text-lg">
@@ -82,7 +159,7 @@ const byFood = FOODS.map((f) => ({ food: f, lines: foodLabelLines(state, f) })).
     )}
 
     <section class="mt-10">
-      <h2 class="font-serif text-2xl">Labeling rules in other states</h2>
+      <h2 class="font-serif text-2xl">Label rules in other states</h2>
       <ul class="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
         {STATES.filter((s) => s.slug !== state.slug).map((s) => (
           <li><a href={`/guides/labeling/${s.slug}/`}>{s.name}</a></li>
@@ -92,8 +169,8 @@ const byFood = FOODS.map((f) => ({ food: f, lines: foodLabelLines(state, f) })).
 
     <nav class="double-rule mt-10 pt-6 text-sm" aria-label="Related">
       <ul class="space-y-1">
-        <li>All {state.name} rules: <a href={`/states/${state.slug}/`}>{state.name} cottage food law</a></li>
-        <li>Fees: <a href={`/guides/license-cost/${state.slug}/`}>{state.name} cottage food license cost</a></li>
+        <li>All {n} rules: <a href={`/states/${state.slug}/`}>{n} cottage food law</a></li>
+        <li>Fees: <a href={`/guides/license-cost/${state.slug}/`}>{n} cottage food license cost</a></li>
         <li>All guides: <a href="/guides/">Cottage food guides</a></li>
       </ul>
     </nav>
