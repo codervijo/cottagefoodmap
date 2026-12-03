@@ -70,8 +70,9 @@ future Claude sessions don't re-propose them. Source: `docs/prd.md` §3 non-goal
   agency; every page carries the "not legal advice" disclaimer.
 - **Monetization** (email capture, affiliate, lead-gen, paid toolkit) — not on the v1–v5
   roadmap.
-- **Generic "[state] cottage food law" head terms.** Answered inline by AI Overviews and
-  dominated by .gov; the site targets specific cost / permit / food / labeling queries.
+- **National head terms** ("cottage food law", "cottage food permit", "cottage food license").
+  Agency pages with local intent dominate. *State* head terms ("<state> cottage food law") were a
+  non-goal until 2026-12-03, when the operator made them a v3 target (`docs/keyword-sizing.md`).
 - **Freshness automation before v4.** Staleness flags, source watchers, and the change
   tracker are v4 work.
 - **Guessed facts.** A fact that can't be confirmed from an official source is

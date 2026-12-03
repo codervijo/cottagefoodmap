@@ -117,3 +117,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — overdue growth reviews
 
 > "do the overdue growth reviews". GSC 28d 2026-11-03 → 2026-11-30 via the portfolio GSC client (searchanalytics web + image, URL Inspection on all 213 sitemap URLs; the client crashed when run threaded, so it ran sequentially). v1.D → shipped (Texas clicks flat across 3 windows; 210 of 213 indexed; not indexed: license-cost/florida, sell/dried-goods/new-york, sell/jams-and-jellies/ohio). v2.D → shipped (15-state like-for-like: can I sell 26 → 72 clicks, CTR 1.5% → 2.0%; license cost pos 17.4 → 9.7; labeling flat; food pages 51 → 1,001 imp). v2.E → shipped (50/50 indexed; 1,467 imp · 23 clicks · pos 8.3; v3.A gate met). v2.F → testing, review 2026-12-31. v2.G → testing, review 2026-12-29 (no control group left after the 19-of-20 image re-check).
+
+## 2026-12-03 — v3.A: 10x goal + keyword sizing
+
+> "make 10x the v3.A goal and start keyword sizing". v3.A row now carries the 10x goal (7,651 → ≈ 76,000 per 28 days). Ahrefs unusable (trial, 0 units); DataForSEO volumes via treg ($0.09, 266 keywords) + 2 SERPs ($0.0008) + GSC queries and per-category yields. `docs/keyword-sizing.md`: long tail (new foods + 50 states) ≈ 3.7x (estimate); 10x needs `<state> cottage food law` (27,630/mo covered) and national head terms (≈ 20,000/mo), a PRD §3 non-goal. Two v3.A open questions added. Not committed.
