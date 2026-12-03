@@ -1,0 +1,56 @@
+// v3.B state pages for "<state> cottage food law". Reads the built site (dist/), so run after
+// `pnpm build`. FAQPage-matches-visible-text is checked for every page in guides.test.js.
+
+import { describe, it, expect } from 'vitest';
+import { built, pages, sitemapEntries, SITE } from './lib/site.js';
+import { STATES } from '../data/states';
+import { stateQuestions, newestShownDate } from '../data/statePage';
+
+const ld = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const VERIFIED_RE = /<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"[^>]*\bdata-verified/gi;
+
+describe.skipIf(!built)('state pages target "<state> cottage food law" (dist/)', () => {
+  const all = pages();
+  const lastmod = new Map(sitemapEntries().map((e) => [new URL(e.loc).pathname, e.lastmod?.slice(0, 10)]));
+
+  for (const s of STATES) {
+    const path = `/states/${s.slug}/`;
+
+    it(`${s.slug}: title and H1 name the state and "Cottage Food Law"; H1 differs from title`, () => {
+      const p = all.get(path);
+      const h1 = p.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').trim();
+      expect(h1).toBe(`${s.name} Cottage Food Law`);
+      expect(p.title.startsWith(`${s.name} Cottage Food Law`)).toBe(true);
+      expect(p.title).not.toBe(h1);
+      expect(p.description.length).toBeLessThanOrEqual(165);
+    });
+
+    it(`${s.slug}: question headings are the FAQ, and every question is an H2`, () => {
+      const p = all.get(path);
+      const faq = ld(p.html).find((b) => b['@type'] === 'FAQPage');
+      const qs = stateQuestions(s).map((x) => x.q);
+      expect(faq.mainEntity.map((q) => q.name)).toEqual(qs);
+      const h2s = [...p.html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/<[^>]+>/g, '').trim());
+      for (const q of qs) expect(h2s).toContain(q);
+    });
+
+    it(`${s.slug}: "last verified", Article dateModified, and sitemap lastmod agree with the newest shown date`, () => {
+      const p = all.get(path);
+      const shown = [...p.html.matchAll(VERIFIED_RE)].map((m) => m[1]).sort().at(-1);
+      expect(shown).toBe(newestShownDate(s));
+      expect(p.html.match(/data-updated>[\s\S]*?<time datetime="([\d-]+)"/)[1]).toBe(shown);
+      expect(ld(p.html).find((b) => b['@type'] === 'Article').dateModified).toBe(shown);
+      expect(lastmod.get(path)).toBe(shown);
+    });
+
+    it(`${s.slug}: direct answer, start steps, and lists each carry a citation`, () => {
+      const p = all.get(path);
+      const answer = p.html.match(/data-direct-answer>([\s\S]*?)<\/div>\s*<div class="mt-4">/)[1];
+      expect((answer.match(/<p class="leading-relaxed">/g) ?? []).length).toBe((answer.match(/class="citation"/g) ?? []).length);
+      const steps = p.html.match(/data-start-steps>([\s\S]*?)<\/section>/)?.[1] ?? '';
+      expect((steps.match(/<li>/g) ?? []).length).toBe((steps.match(/class="citation"/g) ?? []).length);
+      expect(p.html).toContain(`<link rel="canonical" href="${SITE}${path}"`);
+    });
+  }
+});

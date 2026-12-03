@@ -1,6 +1,6 @@
 # Architecture — cottagefoodmap.com
 
-Status as of v2.H (2026-11-24). Roadmap and phases live in `docs/prd.md`.
+Status as of v3.B (2026-12-03). Roadmap and phases live in `docs/prd.md`.
 
 ## 1. Overview
 
@@ -33,7 +33,8 @@ src/data/phrases.ts ───┘                                            dist
 | `src/data/phrases.ts` | Short data-derived phrases for titles/descriptions (`permitPhrase`, `costPhrase`, `costTitle`, `capPhrase`, `joinPhrases`); unverified facts return `null` |
 | `src/layouts/Layout.astro` | HTML shell, header nav, footer disclaimer, site-wide `WebSite` JSON-LD, `og:image` (`/og.png`), GA4 (only when `PUBLIC_GA_ID` is set at build) |
 | `src/components/Seo.astro` | Per-page `<title>`, description, canonical (forced trailing slash), Open Graph, BreadcrumbList JSON-LD (Home › section index › page; `crumb` prop names the page) |
-| `src/components/StateDetail.tsx` | React: full state page body (rendered to static HTML) |
+| `src/data/statePage.ts` | State page content (v3.B): `directAnswer`, `stateQuestions` (question sections that double as the FAQ), `startSteps`, `titleAnswer`, `stateFaqJsonLd`, `newestShownDate` |
+| `src/components/StateGlance.tsx` | React: "At a glance" fact table on the state page (values + citations; notes live in the question sections) |
 | `src/components/StatesList.tsx` | React island (`client:load`) on `/states/` — client-side filtering |
 | `src/components/Fact.tsx` | React: renders one `Fact<T>` with source link and verified date |
 | `src/components/Disclaimer.astro` / `.tsx` | "Not legal advice" notice |
@@ -75,7 +76,7 @@ src/data/phrases.ts ───┘                                            dist
 | Route | Source | Count |
 |---|---|---|
 | `/` | `pages/index.astro` (own head tags, not `Seo.astro`) | 1 |
-| `/states/`, `/states/<state>/` | `pages/states/`; a checked state image (lazy, below "At a glance") + its `ImageObject` JSON-LD on 19 of 20 (not WI) | 1 + 20 |
+| `/states/`, `/states/<state>/` | `pages/states/`. State page (v3.B): H1 "<State> Cottage Food Law"; title carries the answer (permit, fee, cap); cited direct answer; "Facts last verified" date; At a glance; 7 question H2s (permit, allowed, prohibited, cap, channels, labels, training) whose answers are the FAQPage; links to the 7 "can I sell" guides; ordered start steps; `Article` JSON-LD with `dateModified`; a checked state image + its `ImageObject` JSON-LD on 19 of 20 (not WI) | 1 + 20 |
 | `/compare/` | `pages/compare.astro` — 7 columns × every state; each cell cites its Fact (tiers cite each tier); column summaries counted from verified facts | 1 |
 | `/foods/`, `/foods/<food>/` | `pages/foods/` | 1 + 7 |
 | `/guides/` | `pages/guides/index.astro` | 1 |
@@ -218,6 +219,15 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   of a state's research pass), not by its newest single `last_verified`, so a re-checked override
   source can't push an old state above a newly added one. State pages link to their 7 "can I sell"
   guides (was v4.G).
+
+- **ADR-014 (v3.B) — The state page answers "<state> cottage food law" with the questions searched.**
+  Diagnosis (`docs/keyword-sizing.md`): the page ranked ~80 because its H1 was just the state name, its
+  headings were labels, and it had no FAQ or page date, while DR 1.9 and 2.5 sites ranked on page 1.
+  The page is now built from `statePage.ts`: each question section is cited statements from
+  `guide.ts` (plus the Fact's list, verbatim), and the same objects build the FAQPage, so there is no
+  separate FAQ that repeats the body. `dateModified` and the visible "Facts last verified" date are the
+  newest verification date shown on the page (ADR-013), never a build date. Start steps restate one fact
+  each. Taxes and LLC advice, which page-1 competitors cover, stay out: no cited source in the data.
 
 ## 7. Tracked refactors
 

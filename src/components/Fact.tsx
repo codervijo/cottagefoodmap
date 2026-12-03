@@ -9,9 +9,11 @@ interface FactRowProps {
   // inference into a generic render callback is unreliable across call sites.
   fact: Fact<any>;
   render?: (value: any) => ReactNode;
+  // The state page (v3.B) shows notes in its question sections, so its glance table hides them.
+  hideNotes?: boolean;
 }
 
-export function FactRow({ label, fact, render }: FactRowProps) {
+export function FactRow({ label, fact, render, hideNotes }: FactRowProps) {
   if (isUnverified(fact)) {
     return (
       <div className="grid grid-cols-1 gap-1 py-3 md:grid-cols-[14rem_1fr] md:gap-6">
@@ -31,7 +33,7 @@ export function FactRow({ label, fact, render }: FactRowProps) {
         <div className="text-[0.95rem] leading-relaxed">
           {render ? render(value) : String(value)}
         </div>
-        {fact.notes && <p className="mt-1 text-muted-foreground">{fact.notes}</p>}
+        {fact.notes && !hideNotes && <p className="mt-1 text-muted-foreground">{fact.notes}</p>}
         <p className="citation mt-2">
           Source:{" "}
           <a href={fact.source_url} target="_blank" rel="noopener noreferrer">

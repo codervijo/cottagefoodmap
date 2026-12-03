@@ -1,27 +1,173 @@
 ---
+// v3.B: state page built around "<state> cottage food law" — direct answer, then the questions
+// people search, each answered by cited statements (ADR-010). The question sections double as the
+// FAQ: FAQPage JSON-LD is built from the same objects (statePage.ts).
 import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/Seo.astro";
-import { StateDetail } from "../../components/StateDetail.tsx";
+import Disclaimer from "../../components/Disclaimer.astro";
+import CitedList from "../../components/guide/CitedList.astro";
+import Cite from "../../components/guide/Cite.astro";
+import { StateGlance } from "../../components/StateGlance.tsx";
 import { STATES } from "../../data/states";
-import { imageForState } from "../../data/images";
+import { FOODS } from "../../data/foods";
+import { imageForState, imagePath } from "../../data/images";
+import { isUnverified } from "../../data/schema";
+import { formatDate } from "../../data/format";
+import { capPhrase, costPhrase, joinPhrases, permitPhrase } from "../../data/phrases";
+import {
+  directAnswer, newestShownDate, startSteps, stateFaqJsonLd, stateQuestions, titleAnswer,
+} from "../../data/statePage";
 
 export function getStaticPaths() {
   return STATES.map((state) => ({ params: { slug: state.slug }, props: { state } }));
 }
 
 const { state } = Astro.props;
+const n = state.name;
 const image = imageForState(state.slug);
+const answer = directAnswer(state);
+const questions = stateQuestions(state);
+const steps = startSteps(state);
+const updated = newestShownDate(state);
+const program = isUnverified(state.program_name) ? null : state.program_name.value;
+const url = `https://cottagefoodmap.com/states/${state.slug}/`;
+
+const tAnswer = titleAnswer(state);
+const title = `${n} Cottage Food Law${tAnswer ? `: ${tAnswer}` : ""}`;
+// Tiered caps read "caps up to $X/yr" here; the page body lists every tier.
+const capV = state.sales_cap_usd_annual;
+const shortCap = !isUnverified(capV) && Array.isArray(capV.value)
+  ? `sales caps up to $${Math.max(...capV.value.map((t) => t.adjusted_usd)).toLocaleString("en-US")}/yr`
+  : capPhrase(state);
+const description = `${n} cottage food law: ${joinPhrases([permitPhrase(state), costPhrase(state), shortCap])} Allowed foods, labels, how to start, all cited.`;
+
+const faqLd = stateFaqJsonLd(questions);
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: `${n} Cottage Food Law`,
+  description,
+  url,
+  mainEntityOfPage: url,
+  dateModified: updated,
+  publisher: { "@type": "Organization", name: "Cottage Food Law /US", url: "https://cottagefoodmap.com/" },
+};
+
+// Topical siblings: the state's own guides, then neighbours in the covered list.
+const idx = STATES.findIndex((s) => s.slug === state.slug);
+const siblings = [1, 2, 3, 4].map((k) => STATES[(idx + k) % STATES.length]);
 ---
 <Layout>
   <Seo
     slot="head"
-    title={`${state.name} Cottage Food Law — Permits, Sales Cap, Allowed Foods`}
-    description={`Cottage food law in ${state.name}: permit requirements, license cost, sales cap, allowed and prohibited foods, labeling, and sales channels. Sourced.`}
+    title={title}
+    description={description}
     path={`/states/${state.slug}/`}
-    crumb={state.name}
+    crumb={n}
     ogType="article"
   />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  {faqLd && <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
   {image && <script slot="head" type="application/ld+json" set:html={JSON.stringify(image)} />}
 
-  <StateDetail state={state} image={image} />
+  <article class="container-prose py-10">
+    <p class="citation">United States · {state.abbreviation}{program && ` · ${program}`}</p>
+    <h1 class="font-serif text-4xl">{n} Cottage Food Law</h1>
+    <p class="citation mt-2" data-updated>
+      Facts last verified <time datetime={updated} data-verified>{formatDate(updated)}</time> against official {n} sources
+    </p>
+
+    <div class="mt-4 text-lg" data-direct-answer>
+      <CitedList items={answer} />
+    </div>
+    <div class="mt-4"><Disclaimer /></div>
+
+    <div class="double-rule mt-8 pt-6" />
+
+    <h2 class="font-serif text-xl">At a glance</h2>
+    <StateGlance state={state} />
+
+    {image && (
+      <img
+        class="mt-8 h-auto w-full rounded"
+        src={imagePath(image)}
+        alt={image.description}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+
+    {questions.map((x) => (
+      <section class="mt-10" id={x.id} data-question>
+        <h2 class="font-serif text-2xl">{x.q}</h2>
+        {x.list && (
+          <div class="mt-3">
+            <p class="leading-relaxed">{x.list.lead}</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+              {x.list.items.map((it) => <li>{it}</li>)}
+            </ul>
+            <p class="mt-1"><Cite cite={x.list.cite} /></p>
+          </div>
+        )}
+        <CitedList items={x.a} />
+        {x.id === "allowed" && (
+          <div class="mt-6">
+            <h3 class="font-serif text-lg">Can I sell it in {n}?</h3>
+            <ul class="mt-3 grid grid-cols-1 gap-2 text-sm md:grid-cols-2" data-sell-guides>
+              {FOODS.map((f) => (
+                <li><a href={`/guides/sell/${f.slug}/${state.slug}/`}>Can I sell {f.name.toLowerCase()} in {n}?</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    ))}
+
+    {steps.length > 0 && (
+      <section class="mt-10" id="start" data-start-steps>
+        <h2 class="font-serif text-2xl">How to start selling cottage food in {n}</h2>
+        <ol class="mt-3 list-decimal space-y-4 pl-5">
+          {steps.map((s) => (
+            <li>
+              <p class="leading-relaxed">{s.text}</p>
+              <p class="mt-1"><Cite cite={s.cite} /></p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {state.caveats.length > 0 && (
+      <section class="mt-10">
+        <h2 class="font-serif text-xl">Caveats</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+          {state.caveats.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <section class="mt-10">
+      <h2 class="font-serif text-xl">Official sources</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        {state.sources.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>{" "}
+            <span class="citation">· {s.type.replace("_", " ")}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="double-rule mt-10 pt-6">
+      <h2 class="font-serif text-xl">Related</h2>
+      <ul class="mt-3 grid grid-cols-1 gap-2 text-sm md:grid-cols-2">
+        <li><a href={`/guides/license-cost/${state.slug}/`}>Cottage food license cost in {n}</a></li>
+        <li><a href={`/guides/labeling/${state.slug}/`}>Cottage food labeling requirements in {n}</a></li>
+        <li><a href="/compare/">Compare cottage food laws across states</a></li>
+        {siblings.map((s) => <li><a href={`/states/${s.slug}/`}>{s.name} cottage food law</a></li>)}
+      </ul>
+    </div>
+  </article>
 </Layout>

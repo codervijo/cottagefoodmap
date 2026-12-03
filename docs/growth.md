@@ -146,3 +146,12 @@ The high-volume generic head terms ("texas cottage food law") are increasingly a
 - **Action:** sitemap `lastmod` from each page's newest shown verification date (212 of 213); "Recently reviewed states" block on home and hubs; state pages link to their 7 "can I sell" guides; `crawl.test.js` + `canonical-urls.test.js`; `pnpm crawl-check` for live checks.
 - **Result:** TBD — review 2026-12-22
 - **Learning:** TBD
+
+## 2026-12-03 — v3.B: state pages rebuilt for "<state> cottage food law"
+- **Status:** active
+- **Hypothesis:** State pages rank ~80 on their head term because the page doesn't present itself as the answer (H1 "Ohio", label headings, no FAQ, no page date, ~850 words), not because of authority: DR 1.9 and 2.5 sites rank on page 1. An H1 and title naming the query, question headings that match People Also Ask, a FAQ, a verified date, and start steps, all from cited facts, should move state pages toward page 1.
+- **KPI:** GSC weighted average position and impressions on state-page queries containing "cottage law" / "cottage food law"; impressions and clicks on the 20 `/states/<slug>/` pages.
+- **Baseline:** Head-term queries on state pages (GSC 2026-09-01 → 2026-11-30): 134 query rows, 441 imp, weighted position 79.7. State pages (GSC 28d, 2026-11-03 → 2026-11-30): 20 URLs, 1,344 imp · 4 clicks · 0.3% CTR · pos 38.3. Search demand: `<state> cottage food law` for the 20 states = 27,630/mo (DataForSEO, 2026-12-03).
+- **Action:** Rebuilt the state page template (ADR-014): H1 and answer-first title, cited direct answer, 7 question sections that are the FAQPage, start steps, `Article` + `dateModified`. Body ≈ 1,100–1,900 words.
+- **Result:** TBD — review 2026-12-31
+- **Learning:** TBD

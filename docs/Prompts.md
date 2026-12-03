@@ -125,3 +125,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.A item 1: why state pages rank ~80; v3.B placed
 
 > "commit and push, then start item 1", then "yes, add it as v3.B, commit and push, then build it". GSC: state pages rank weighted pos 79.7 on head terms. 4 SERPs (TX/FL/OH/MI) + Ahrefs free DR: DR 1.9 and 2.5 sites rank on page 1, so the page is the gap (H1 "Ohio", label H2s, no FAQ, no page date, ~850 vs 1,800–3,000 words). Diagnosis appended to `docs/keyword-sizing.md`. v3.B "state pages for head terms" inserted; old v3.B–v3.I → v3.C–v3.J.
+
+## 2026-12-03 — v3.B: state pages for head terms
+
+> "yes, add it as v3.B, commit and push, then build it". Docker isn't reachable from this session and `dist/`/`node_modules` are root-owned, so builds and tests ran in a scratch copy (Node 20, Vite cache redirected, `vitest --configLoader runner`). New `src/data/statePage.ts`; state page rewritten in Astro (React `StateDetail` → `StateGlance` for the fact table). Fixed `permitPhrase` ("state permit" for MA/IL local permits). `state-pages.test.js` mutation-tested. tsc clean, 158 tests green. ADR-014; growth entry (baseline pos 79.7). Not committed.

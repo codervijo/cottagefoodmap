@@ -9,7 +9,7 @@ import { isTiered } from "./format";
 export function permitPhrase(state: StateLaw): string | null {
   const f = state.permit_required;
   if (isUnverified(f)) return null;
-  return f.value ? "state permit or registration required" : "no state permit";
+  return f.value ? "permit or registration required" : "no state permit";
 }
 
 export function costPhrase(state: StateLaw): string | null {
