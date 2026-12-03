@@ -274,4 +274,4 @@ has no topic words, headings aren't the questions searched, there is no FAQ, no 
 the body is half the length of what ranks. All of these can be fixed from cited facts (ADR-010):
 question headings and FAQ from `guide.ts` statements, title and H1 from `phrases.ts`, a visible
 "Updated" date and `dateModified` from the newest `last_verified`, and "how to start" from the facts
-(overlaps v3.H, the startup checklist). Taxes and LLC are outside the cited state data and stay out unless sourced.
+(overlaps v3.I, the startup checklist). Taxes and LLC are outside the cited state data and stay out unless sourced.

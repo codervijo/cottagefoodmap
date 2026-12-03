@@ -23,7 +23,8 @@ const MIN_WORDS = [
   [/^\/guides\/labeling\/[^/]+\/$/, 200],
   [/^\/guides\/sell\/[^/]+\/[^/]+\/$/, 150],
   [/^\/about\/$/, 120],
-  [/^\/(states|foods|guides)?\/?$/, 80],
+  [/^\/(foods\/)?$/, 500], // v3.D: home and /foods/ hubs
+  [/^\/(states|guides)\/$/, 80],
 ];
 const VERIFIED_RE = /<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"[^>]*\bdata-verified/gi;
 const isLeaf = (p) => /^\/(states|foods)\/[^/]+\/$|^\/guides\/[^/]+\/[^/]+\//.test(p);

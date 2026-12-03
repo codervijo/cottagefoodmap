@@ -1,6 +1,6 @@
 # Architecture — cottagefoodmap.com
 
-Status as of v3.C (2026-12-03). Roadmap and phases live in `docs/prd.md`.
+Status as of v3.D (2026-12-03). Roadmap and phases live in `docs/prd.md`.
 
 ## 1. Overview
 
@@ -34,6 +34,7 @@ src/data/phrases.ts ───┘                                            dist
 | `src/layouts/Layout.astro` | HTML shell, header nav, footer disclaimer, site-wide `WebSite` JSON-LD, `og:image` (`/og.png`), GA4 (only when `PUBLIC_GA_ID` is set at build) |
 | `src/components/Seo.astro` | Per-page `<title>`, description, canonical (forced trailing slash), Open Graph, BreadcrumbList JSON-LD (Home › section index › page; `crumb` prop names the page) |
 | `src/data/statePage.ts` | State page content (v3.B): `directAnswer`, `stateQuestions` (question sections that double as the FAQ), `startSteps`, `titleAnswer`, `stateFaqJsonLd`, `newestShownDate` |
+| `src/data/hubs.ts` | Home and `/foods/` hubs (v3.D): `homeQuestions` (covered states grouped by a cited fact), `foodStatusGroups`, `hubAnswerText` / `foodAnswerText` (FAQPage text = visible text), `allowAllExceptStates` |
 | `src/data/labeling.ts` | Labeling guides (v3.C): `LABEL_ITEMS` (10 common label items, each with a line matcher and question), `linesFor`, `otherLines`, `statesListing` (cross-state counts), `isStatementLine` |
 | `src/components/StateGlance.tsx` | React: "At a glance" fact table on the state page (values + citations; notes live in the question sections) |
 | `src/components/StatesList.tsx` | React island (`client:load`) on `/states/` — client-side filtering |
@@ -76,10 +77,10 @@ src/data/phrases.ts ───┘                                            dist
 
 | Route | Source | Count |
 |---|---|---|
-| `/` | `pages/index.astro` (own head tags, not `Seo.astro`) | 1 |
+| `/` | `pages/index.astro` (own head tags, not `Seo.astro`). v3.D: H1 "Cottage food laws by state"; computed direct answer; 7 questions grouping the covered states by a cited fact (permit, fee, cap, online in-state, shipping, training, inspection), each state linked; FAQPage from the same groups; food counts | 1 |
 | `/states/`, `/states/<state>/` | `pages/states/`. State page (v3.B): H1 "<State> Cottage Food Law"; title carries the answer (permit, fee, cap); cited direct answer; "Facts last verified" date; At a glance; 7 question H2s (permit, allowed, prohibited, cap, channels, labels, training) whose answers are the FAQPage; links to the 7 "can I sell" guides; ordered start steps; `Article` JSON-LD with `dateModified`; a checked state image + its `ImageObject` JSON-LD on 19 of 20 (not WI) | 1 + 20 |
 | `/compare/` | `pages/compare.astro` — 7 columns × every state; each cell cites its Fact (tiers cite each tier); column summaries counted from verified facts | 1 |
-| `/foods/`, `/foods/<food>/` | `pages/foods/` | 1 + 7 |
+| `/foods/`, `/foods/<food>/` | `pages/foods/`. `/foods/` (v3.D): H1 "What foods can you sell as cottage food?"; per category, states grouped by status linking to their "can I sell" guides (FAQPage); food × state grid; states that allow any food except a prohibited list, cited | 1 + 7 |
 | `/guides/` | `pages/guides/index.astro` | 1 |
 | `/guides/license-cost/<state>/` | title/description include the cost answer | 20 |
 | `/guides/labeling/<state>/` | v3.C: H1 "<State> cottage food label requirements"; required statement quoted; every label line as a printable checklist; 10 item questions (the FAQPage), each answered by the state's matching lines verbatim or "don't list", plus a computed cross-state count; "other rules" for unmatched lines; comparison table | 20 |
@@ -239,6 +240,12 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   are regression tests in `labeling.test.js`. A structured per-item label schema would remove the
   regexes; tracked below.
 
+- **ADR-016 (v3.D) — Hubs group states by cited facts; the state page holds the citation.** The home
+  and `/foods/` hubs answer cross-state questions by listing which covered states have which value, so
+  they show counts and state names rather than a citation per state. That is the computed-from-cited-data
+  case in ADR-010: every name links to the page that shows the source, unverified facts form their own
+  group, and "Not addressed" channels are never folded into "No". The questions double as the FAQPage.
+
 ## 7. Tracked refactors
 
 - **Text-based food matching.** Status still depends on list wording. v1.D narrowed matching to
@@ -262,7 +269,7 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   packaged for sale at a farmers market"); the product itself is still a claim, which ADR-012 covers.
 - **Label rules are free text.** v3.C classifies `labeling_requirements` lines by regex (ADR-015).
   Candidate fix: store label items as structured fields (item, required/conditional, wording, type
-  size) with their own citations; v3.I/v3.K (label checklist, label image) would need the same.
+  size) with their own citations; v3.J/v3.L (label checklist, label image) would need the same.
 - **Fee term not stored.** `license_cost_usd` is a bare number; NJ ($100) and WA ($355) are per two
   years, stated only in notes. The license-cost fee table shows the number without the term.
 

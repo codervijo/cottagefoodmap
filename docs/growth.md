@@ -164,3 +164,12 @@ The high-volume generic head terms ("texas cottage food law") are increasingly a
 - **Action:** Rebuilt the labeling template (ADR-015): checklist, quoted statement, 10 item questions as the FAQPage, cross-state counts, other rules. 684–1,005 words.
 - **Result:** TBD — review 2026-12-31
 - **Learning:** TBD
+
+## 2026-12-03 — v3.D: home and /foods/ hubs answer cross-state questions
+- **Status:** active
+- **Hypothesis:** The home page and `/foods/` were link lists (178 and 120 words) and earn almost nothing. Rebuilt as answers to cross-state questions (which states require a permit, charge a fee, cap sales, allow online orders; which foods each state allows), they should earn impressions on "cottage food laws by state", "states with cottage food laws", and "cottage food list", and pass more internal weight to state pages and guides.
+- **KPI:** impressions, clicks, and avg position on `/` and `/foods/`; queries landing on them.
+- **Baseline:** GSC 28d (2026-11-03 → 2026-11-30): `/` 4 imp · 0 clicks · pos 27.5; `/foods/` 6 imp · 0 clicks · pos 9.2. Search demand (DataForSEO, 2026-12-03): "cottage food list" 210/mo, "cottage food laws by state" 140, "states with cottage food laws" 140, "what is cottage food" 480.
+- **Action:** Home: H1 "Cottage food laws by state", computed direct answer, 7 grouped questions (FAQPage). `/foods/`: question per category with states by status, 20 × 7 grid, "any food except" states cited (ADR-016).
+- **Result:** TBD — review 2026-12-31
+- **Learning:** TBD

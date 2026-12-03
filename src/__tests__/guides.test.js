@@ -39,6 +39,8 @@ function bodyText(html) {
       .replace(/<a class="citation"[\s\S]*?<\/a>/g, ' ')
       .replace(/<(script|style|header|footer|nav)\b[\s\S]*?<\/\1>/g, ' ')
       .replace(/<\/(p|li|h[1-6]|td|th|div|dd|dt)>/g, '\n')
+      // Inline tags (links, emphasis) sit inside running text: drop them without adding a space.
+      .replace(/<\/?(a|strong|em|b|i|time)\b[^>]*>/g, '')
       .replace(/<[^>]+>/g, ' '),
   );
 }

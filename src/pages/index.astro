@@ -3,13 +3,22 @@ import Layout from "../layouts/Layout.astro";
 import Disclaimer from "../components/Disclaimer.astro";
 import RecentlyReviewed from "../components/RecentlyReviewed.astro";
 import { STATES } from "../data/states";
-import { FOODS } from "../data/foods";
+import { FOODS, STATUS_ANSWER } from "../data/foods";
+import { foodStatusGroups, homeQuestions, hubAnswerText } from "../data/hubs";
 
 const site = "https://cottagefoodmap.com";
-const title = "Cottage Food Law /US — Sourced Home-Food Rules by State";
+const title = `Cottage Food Laws by State: Permits, Fees & Sales Caps`;
+// v3.D: question sections group the covered states by a cited fact; they double as the FAQPage.
+const questions = homeQuestions();
+const count = (id: string, label: string) => questions.find((q) => q.id === id)?.groups.find((g) => g.label === label)?.states.length ?? 0;
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: questions.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: hubAnswerText(q) } })),
+};
 // State count comes from the data, so it stays true as states are added (v2: 20, v3: all 50).
 const description =
-  `Permits, sales caps, allowed foods, labeling, and sales channels for cottage food operations in ${STATES.length} U.S. states so far, with the rest being added. Every fact links to an official source.`;
+  `Cottage food laws in ${STATES.length} states, compared: which require a permit, charge a fee, cap sales, or allow online orders. Every fact links to its source.`;
 const shortDescription = `Sourced home-food rules for ${STATES.length} U.S. states so far, with more being added.`;
 ---
 <Layout>
@@ -28,6 +37,7 @@ const shortDescription = `Sourced home-food rules for ${STATES.length} U.S. stat
     <meta name="twitter:title" content="Cottage Food Law /US" />
     <meta name="twitter:description" content={shortDescription} />
 
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -52,13 +62,16 @@ const shortDescription = `Sourced home-food rules for ${STATES.length} U.S. stat
   <div class="container-prose py-10 md:py-14">
     <div class="max-w-3xl">
       <p class="citation mb-3">A structured legal reference · {STATES.length} states covered</p>
-      <h1 class="font-serif text-4xl leading-tight md:text-5xl">
-        Cottage food laws, citation by citation.
-      </h1>
-      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">
-        A free, sourced reference to U.S. cottage food laws — permits, sales caps, allowed and
-        prohibited foods, labeling rules, and sales channels. Every fact links to the state
-        agency, statute, or official PDF it came from, with a verification date.
+      <h1 class="font-serif text-4xl leading-tight md:text-5xl">Cottage food laws by state</h1>
+      <p class="mt-5 text-lg leading-relaxed" data-direct-answer>
+        Cottage food laws let you sell some foods made in your home kitchen. Of the {STATES.length} states covered here, {count("permit", "Permit or registration required")} require
+        a permit or registration, {count("fee", "No state fee")} charge no state fee, and {count("cap", "No overall cap")} set
+        no overall sales cap.
+      </p>
+      <p class="mt-3 leading-relaxed text-muted-foreground">
+        Every fact links to the state agency, statute, or official PDF it came from, with the date it
+        was last checked. The questions below group the covered states by their answer; each state's
+        page shows the citation.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="/states/" class="rounded border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline hover:no-underline">
@@ -76,7 +89,7 @@ const shortDescription = `Sourced home-food rules for ${STATES.length} U.S. stat
     <RecentlyReviewed class="mb-10" />
 
     <section>
-      <h2 class="font-serif text-2xl">States covered</h2>
+      <h2 class="font-serif text-2xl">Find your state</h2>
       <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm md:grid-cols-3">
         {STATES.map((s) => (
           <li>
@@ -88,14 +101,31 @@ const shortDescription = `Sourced home-food rules for ${STATES.length} U.S. stat
       </ul>
     </section>
 
-    <section class="mt-10">
-      <h2 class="font-serif text-2xl">By food category</h2>
-      <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm md:grid-cols-3">
-        {FOODS.map((f) => (
-          <li>
-            <a href={`/foods/${f.slug}/`} class="no-underline">{f.name}</a>
-          </li>
+    {questions.map((q) => (
+      <section class="mt-10" id={q.id} data-question>
+        <h2 class="font-serif text-2xl">{q.q}</h2>
+        {q.groups.map((g) => (
+          <p class="mt-3 leading-relaxed">
+            <strong>{g.label} ({g.states.length}):</strong> {g.states.map((s, i) => (
+              <>{i > 0 && ", "}<a href={`/states/${s.slug}/`}>{s.name}</a>{s.detail && ` (${s.detail})`}</>
+            ))}.
+          </p>
         ))}
+      </section>
+    ))}
+
+    <section class="mt-10">
+      <h2 class="font-serif text-2xl">Which foods can you sell?</h2>
+      <p class="mt-2 text-sm text-muted-foreground">How many covered states allow each food category, from each state's cited allowed and prohibited lists.</p>
+      <ul class="mt-4 space-y-2">
+        {FOODS.map((f) => {
+          const g = foodStatusGroups(f).filter((x) => x.states.length);
+          return (
+            <li>
+              <a href={`/foods/${f.slug}/`}>{f.name}</a>: {g.map((x) => `${STATUS_ANSWER[x.status]} in ${x.states.length}`).join(" · ")}
+            </li>
+          );
+        })}
       </ul>
     </section>
 

@@ -133,3 +133,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.C: labeling guides
 
 > "commit and push, then fix the thin labeling guides". Pushed v3.B (`dee88ca`). Placed the fix as v3.C (former v3.C–v3.J → v3.D–v3.K). New `src/data/labeling.ts` matches each state's label lines to 10 items; four misclassifications found and fixed (AZ website address, GA verbal disclosure, NJ quoted "New Jersey", TX operation name), kept as regression tests. Labeling guides 684–1,005 words. ADR-015; growth entry. tsc clean, 188 tests green. Not committed.
+
+## 2026-12-03 — v3.D: home and foods hubs
+
+> "commit and push, then fix the thin home and foods hubs". Pushed v3.C (`505e7c0`). Placed as v3.D (former v3.D–v3.K → v3.E–v3.L). New `src/data/hubs.ts`; home and `/foods/` rebuilt from cited facts as grouped cross-state questions (FAQPage) plus a food × state grid (part of v3.F). Dropped one uncited sentence ("the rules differ in every state"). guides.test.js FAQ text extraction now drops inline tags. `hubs.test.js` mutation-tested. ADR-016; growth entry. tsc clean, 192 tests green. Not committed.

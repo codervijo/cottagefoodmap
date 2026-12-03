@@ -1,33 +1,112 @@
 ---
+// v3.D: /foods/ hub for "what foods can you sell as cottage food". Each category's states are
+// grouped by status, computed from each state's cited allowed/prohibited lists (and cited
+// overrides) via statusForFood; each state links to its "can I sell" guide, which shows the
+// matched list items and citations. The category questions double as the FAQPage.
 import Layout from "../../layouts/Layout.astro";
 import Seo from "../../components/Seo.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
+import CitedList from "../../components/guide/CitedList.astro";
 import RecentlyReviewed from "../../components/RecentlyReviewed.astro";
-import { FOODS } from "../../data/foods";
+import { FOODS, STATUS_ANSWER, statusForFood } from "../../data/foods";
+import { STATES } from "../../data/states";
+import { isUnverified } from "../../data/schema";
+import { allowAllExceptStates, foodAnswerText, foodStatusGroups } from "../../data/hubs";
+import type { Cited } from "../../data/guide";
+
+const total = STATES.length;
+const cats = FOODS.map((f) => ({ food: f, groups: foodStatusGroups(f) }));
+const yesCount = (f: (typeof FOODS)[number]) => cats.find((c) => c.food === f)!.groups.find((g) => g.status === "allowed")!.states.length;
+const widest = [...FOODS].sort((a, b) => yesCount(b) - yesCount(a))[0];
+const q = (name: string) => `Can you sell ${name.toLowerCase()} as cottage food?`;
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: cats.map(({ food }) => ({
+    "@type": "Question",
+    name: q(food.name),
+    acceptedAnswer: { "@type": "Answer", text: foodAnswerText(food) },
+  })),
+};
+const anyFood: Cited[] = allowAllExceptStates().flatMap((s) =>
+  isUnverified(s.allowed_foods)
+    ? []
+    : [{ text: `${s.name} allows any food except those on its prohibited list.`, cite: s.allowed_foods }],
+);
+const cell = { allowed: "Yes", restricted: "Limits", prohibited: "No", unclear: "?" } as const;
 ---
 <Layout>
   <Seo
     slot="head"
-    title="Cottage Food Categories — Where Each Food Is Allowed"
-    description="Browse cottage food categories — jams, baked goods, candy, honey, pickles — and see where each is allowed or prohibited."
+    title="What Foods Can You Sell as Cottage Food? By Category & State"
+    description={`Which home-made foods each of ${total} states allows as cottage food: baked goods, jams, candy, honey, pickles, dried goods, coffee and tea, from official lists.`}
     path="/foods/"
   />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
   <div class="container-prose py-10">
-    <h1 class="font-serif text-3xl md:text-4xl">Foods, state by state</h1>
-    <p class="mt-3 max-w-2xl text-muted-foreground">
-      Pick a category to see where it can be sold as a cottage food, where it's prohibited, and
-      where the rules are unclear.
+    <h1 class="font-serif text-3xl md:text-4xl">What foods can you sell as cottage food?</h1>
+    <p class="mt-4 text-lg leading-relaxed" data-direct-answer>
+      It depends on the state and the food. Across the {total} states covered here, {widest.name.toLowerCase()} is
+      allowed without limits in the most states ({yesCount(widest)} of {total}). Below, each of {FOODS.length} food
+      categories shows which states say yes, yes with limits, no, or leave it unclear, from each
+      state's official allowed and prohibited lists.
     </p>
-    <ul class="mt-8 divide-y divide-rule border-t border-rule">
-      {FOODS.map((f) => (
-        <li class="py-4">
-          <a href={`/foods/${f.slug}/`} class="no-underline">
-            <h2 class="font-serif text-xl text-foreground">{f.name}</h2>
-          </a>
-          <p class="mt-1 text-sm text-muted-foreground">{f.description}</p>
-        </li>
-      ))}
-    </ul>
+    <p class="mt-3 text-sm text-muted-foreground">
+      "Yes, with limits" means the state's lists allow some foods in the category and exclude others
+      (for example, baked goods without cream fillings). "Unclear" means the cited lists don't settle
+      it. Each state links to its guide, which quotes the list items and cites the source.
+    </p>
+    <div class="mt-4"><Disclaimer /></div>
+
+    {cats.map(({ food, groups }) => (
+      <section class="mt-10" id={food.slug} data-question>
+        <h2 class="font-serif text-2xl">{q(food.name)}</h2>
+        <p class="mt-1 text-sm text-muted-foreground">{food.description}</p>
+        {groups.filter((g) => g.states.length).map((g) => (
+          <p class="mt-3 leading-relaxed">
+            <strong>{g.label} ({g.states.length}):</strong> {g.states.map((s, i) => (
+              <>{i > 0 && ", "}<a href={`/guides/sell/${food.slug}/${s.slug}/`}>{s.name}</a></>
+            ))}.
+          </p>
+        ))}
+        <p class="mt-3 text-sm"><a href={`/foods/${food.slug}/`}>{food.name}: state-by-state detail</a></p>
+      </section>
+    ))}
+
+    <section class="mt-10">
+      <h2 class="font-serif text-2xl">Food × state grid</h2>
+      <p class="mt-2 text-sm text-muted-foreground">Yes · Limits (yes, with limits) · No · ? (unclear). Each cell links to the guide with the cited list items.</p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-sm" data-grid>
+          <thead>
+            <tr class="border-b border-rule text-left">
+              <th class="py-2 pr-3">State</th>
+              {FOODS.map((f) => <th class="py-2 pr-3"><a href={`/foods/${f.slug}/`}>{f.name}</a></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {STATES.map((s) => (
+              <tr class="border-b border-rule">
+                <td class="py-2 pr-3"><a href={`/states/${s.slug}/`}>{s.name}</a></td>
+                {FOODS.map((f) => {
+                  const st = statusForFood(s, f);
+                  return <td class="py-2 pr-3"><a href={`/guides/sell/${f.slug}/${s.slug}/`} title={STATUS_ANSWER[st]} data-status={st}>{cell[st]}</a></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {anyFood.length > 0 && (
+      <section class="mt-10">
+        <h2 class="font-serif text-2xl">States that allow any food except a prohibited list</h2>
+        <p class="mt-2 text-sm text-muted-foreground">In these states the law lists what you can't sell, not what you can.</p>
+        <CitedList items={anyFood} />
+      </section>
+    )}
 
     <RecentlyReviewed class="mt-10" />
   </div>
