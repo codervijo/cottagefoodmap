@@ -112,6 +112,12 @@ const siblings = [1, 2, 3, 4].map((k) => STATES[(idx + k) % STATES.length]);
           </div>
         )}
         <CitedList items={x.a} />
+        {x.id === "labels" && (
+          <p class="mt-3" data-label-guide-link>
+            Every requirement as a printable checklist, item by item:{" "}
+            <a href={`/guides/labeling/${state.slug}/`}>{n} cottage food label requirements</a>
+          </p>
+        )}
         {x.id === "allowed" && (
           <div class="mt-6">
             <h3 class="font-serif text-lg">Can I sell it in {n}?</h3>

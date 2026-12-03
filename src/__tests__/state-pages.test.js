@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { built, pages, sitemapEntries, SITE } from './lib/site.js';
 import { STATES } from '../data/states';
 import { stateQuestions, newestShownDate } from '../data/statePage';
+import { labelLines, isStatementLine } from '../data/labeling';
 
 const ld = (html) =>
   [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -42,6 +43,14 @@ describe.skipIf(!built)('state pages target "<state> cottage food law" (dist/)',
       expect(p.html.match(/data-updated>[\s\S]*?<time datetime="([\d-]+)"/)[1]).toBe(shown);
       expect(ld(p.html).find((b) => b['@type'] === 'Article').dateModified).toBe(shown);
       expect(lastmod.get(path)).toBe(shown);
+    });
+
+    it(`${s.slug}: label question is a summary that links the labeling guide, not the full list (v3.C/D overlap)`, () => {
+      const p = all.get(path);
+      const sec = p.html.match(/<section[^>]*id="labels"[\s\S]*?<\/section>/)?.[0] ?? '';
+      const text = sec.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+      expect(sec).toContain(`href="/guides/labeling/${s.slug}/"`);
+      for (const l of labelLines(s).filter((l) => !isStatementLine(l))) expect(text, l).not.toContain(l);
     });
 
     it(`${s.slug}: direct answer, start steps, and lists each carry a citation`, () => {

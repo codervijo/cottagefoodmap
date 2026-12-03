@@ -11,6 +11,7 @@ import {
   factNotes, inspectionStatement, permitStatement, trainingStatement,
   type Cited, type Citation,
 } from "./guide";
+import { isStatementLine } from "./labeling";
 
 /** A bulleted list taken verbatim from one Fact's value, with that Fact's citation. */
 export type CitedListBlock = { lead: string; items: string[]; cite: Citation };
@@ -37,6 +38,18 @@ const detailsOf = (state: StateLaw): Cited | null =>
 /** The opening answer: permit, fee, and sales cap, each cited. */
 export function directAnswer(state: StateLaw): Cited[] {
   return compact([permitStatement(state), costStatement(state), ...capStatements(state)]);
+}
+
+function labelSummary(state: StateLaw): Cited[] {
+  const lab = state.labeling_requirements;
+  if (isUnverified(lab) || !lab.value.length) return [];
+  const c = cite(lab);
+  const statement = lab.value.filter(isStatementLine);
+  const lead = `${state.name}'s cited rules set ${lab.value.length} labeling requirements for cottage food`;
+  return [
+    { text: statement.length ? `${lead}, including a statement about where the food was made:` : `${lead}.`, cite: c },
+    ...statement.map((l) => ({ text: l, cite: c })),
+  ];
 }
 
 /** Question sections, in the order people ask them. Empty questions are removed. */
@@ -85,8 +98,9 @@ export function stateQuestions(state: StateLaw): StateQuestion[] {
     {
       id: "labels",
       q: `What must cottage food labels include in ${n}?`,
-      a: compact([factNotes(state.labeling_requirements)]),
-      list: listBlock(state.labeling_requirements, `Every package must show:`),
+      // Short answer here; the full checklist, item by item, is the labeling guide (v3.C). Keeping the
+      // whole list on both pages made them compete for the same label queries.
+      a: labelSummary(state),
     },
     {
       id: "training",
@@ -134,7 +148,7 @@ export function startSteps(state: StateLaw): Cited[] {
   }
   const lab = state.labeling_requirements;
   if (!isUnverified(lab) && lab.value.length) {
-    steps.push({ text: `Label every package with the ${lab.value.length} items ${n} requires (listed above).`, cite: cite(lab) });
+    steps.push({ text: `Label every package as ${n} requires (${lab.value.length} requirements; the labeling guide has the checklist).`, cite: cite(lab) });
   }
   const ch = state.sales_channels;
   if (!isUnverified(ch)) {

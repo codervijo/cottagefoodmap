@@ -230,6 +230,8 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   separate FAQ that repeats the body. `dateModified` and the visible "Facts last verified" date are the
   newest verification date shown on the page (ADR-013), never a build date. Start steps restate one fact
   each. Taxes and LLC advice, which page-1 competitors cover, stay out: no cited source in the data.
+  The label question gives only the requirement count and the required statement and links the labeling
+  guide (v3.C), so the two pages don't carry the same list and compete for label queries.
 
 - **ADR-015 (v3.C) — Label items are matched, never paraphrased.** The labeling data is one list of
   free-text lines per state. `labeling.ts` matches lines to 10 common items with regexes; the guide shows

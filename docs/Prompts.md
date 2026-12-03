@@ -137,3 +137,7 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.D: home and foods hubs
 
 > "commit and push, then fix the thin home and foods hubs". Pushed v3.C (`505e7c0`). Placed as v3.D (former v3.D–v3.K → v3.E–v3.L). New `src/data/hubs.ts`; home and `/foods/` rebuilt from cited facts as grouped cross-state questions (FAQPage) plus a food × state grid (part of v3.F). Dropped one uncited sentence ("the rules differ in every state"). guides.test.js FAQ text extraction now drops inline tags. `hubs.test.js` mutation-tested. ADR-016; growth entry. tsc clean, 192 tests green. Not committed.
+
+## 2026-12-03 — v3.C follow-up: state/labeling overlap
+
+> "commit and push, then fix the state/labeling overlap". Pushed v3.D (`76064ce`). The state page's label question repeated the full label list and notes that the labeling guide carries. Now it states the requirement count and the required statement, then links the labeling guide; the start step points to the guide's checklist. Recorded on the v3.C row (a fix to that phase's scope) and in ADR-014. New state-pages test: no non-statement label line in the state page's label section (mutation-tested). tsc clean, 212 tests green. Not committed.
