@@ -31,3 +31,6 @@ build/
 
 # lamill consumer-data exchange (transient, refreshed per crawl)
 .lamill/
+
+# Local handoff prompts for other tools (not part of the site)
+docs/handoff-*.md
