@@ -149,3 +149,9 @@ to surface "last AI prompt" per project. Keep entries append-only.
 ## 2026-12-03 — v3.E: license-cost guides + states directory
 
 > "fix the thin license-cost guides and states hub". Placed as v3.E (former v3.E–v3.L → v3.F–v3.M). The cited data has little cost content beyond each fee and its notes, so the guides gained what the data supports: fee terms (`license_fee_term_years`, restated from cited notes; closes the "fee term not stored" refactor), cost over time, where to apply, and per-year comparison. No-fee guides stay short. `/states/` had the home page's H1; now a directory with each state's cited summary, guide links, and the uncovered states. ADR-017; growth entry. tsc clean, 238 tests green. Not committed.
+
+## 2026-12-03 — code session
+- **Asked:** Status check, the overdue growth reviews, a plan to grow impressions 10x, then fixes for thin or overlapping pages (state, labeling, home/foods hubs, license-cost, `/states/`), with a commit and push after each.
+- **Changed:** Five growth reviews and keyword sizing written. State pages, labeling guides, the home and `/foods/` hubs, license-cost guides and the `/states/` directory rebuilt from cited data, with tests. PRD phases v3.B–v3.E added. All committed and pushed, last commit `c2aa2eb`.
+- **Decided:** 10x impressions is the v3.A goal. State head terms are now a target; national terms aren't. The license-cost text cut shipped as is. The remaining short pages stay short rather than padded.
+- **Open:** Growth reviews due 12-22, 12-29 and 12-31. Pick the new food categories. Cloudflare redirect rule. Request indexing for 3 URLs. Optional Texas ingredient-label re-check.
