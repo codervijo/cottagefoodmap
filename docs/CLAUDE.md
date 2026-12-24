@@ -22,6 +22,9 @@ make build          # production build → dist/
 # Test (per-stack — adjust as needed)
 make test           # if a test suite is wired in
 
+# Quality gate (v3.F): build + full suite before each non-docs commit
+git config core.hooksPath .githooks   # once per clone
+
 # Deploy
 git push            # Cloudflare Pages auto-builds on push to main
 ```

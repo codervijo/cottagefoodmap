@@ -97,6 +97,9 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   Runs inside the `sites1` docker image (Node 22); the host Node is too old.
 - **Test:** `pnpm test` → Vitest, `environment: 'node'` (no DOM tests).
 - **CI:** `.github/workflows/ci.yml` — `pnpm install --frozen-lockfile`, build, test on push/PR.
+- **Quality gate (v3.F):** `.githooks/pre-commit` builds and runs the full suite before each commit
+  that touches more than docs/Markdown; enable once per clone with `git config core.hooksPath .githooks`.
+  It is the only block before production: CI runs after the push and Cloudflare deploys regardless.
 - **Deploy:** push to `main` → Cloudflare Git integration builds and deploys (observed live
   ~30s after push on 2026-09-15). The site is served by Cloudflare Pages (`cottagefoodmap.pages.dev`).
 - **404s:** `src/pages/404.astro` → `dist/404.html` (noindex). Pages serves it with HTTP 404 for
@@ -256,6 +259,15 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   period. Per-year figures are computed (fee ÷ term), shown as such. `/states/` became a directory, so it
   no longer shares the home page's "cottage food laws by state" H1.
 
+- **ADR-018 (v3.F) — Penalty risks are gated before commit, by ratchet.** Google's spam policies
+  (scaled content abuse, misleading structured data, hidden text) publish no numbers, so the gate
+  (`quality-gate.test.js`) measures the site on 2026-12-24 and forbids getting worse: per-template
+  5-word-shingle similarity ceilings and a cap on near-duplicate pairs (> 0.7) can only be lowered;
+  JSON-LD is limited to the types the site renders, and its questions, headline, breadcrumbs and images
+  must match the visible page. It blocks through a pre-commit hook (operator's choice over a CI-gated
+  deploy): fast (~5 s), but local, per-clone and skippable with `--no-verify`. Raising a ceiling is an
+  operator decision recorded in the PRD.
+
 ## 7. Tracked refactors
 
 - **Text-based food matching.** Status still depends on list wording. v1.D narrowed matching to
@@ -279,7 +291,7 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   packaged for sale at a farmers market"); the product itself is still a claim, which ADR-012 covers.
 - **Label rules are free text.** v3.C classifies `labeling_requirements` lines by regex (ADR-015).
   Candidate fix: store label items as structured fields (item, required/conditional, wording, type
-  size) with their own citations; v3.K/v3.M (label checklist, label image) would need the same.
+  size) with their own citations; v3.L/v3.N (label checklist, label image) would need the same.
 - ~~**Fee term not stored.**~~ Resolved in v3.E: `license_fee_term_years` (NJ 2, WA 2, PA 1) restates the
   cited `license_cost_usd` notes; statements, titles, and the fee table show the term and a per-year cost.
 
