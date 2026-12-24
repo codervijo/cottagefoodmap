@@ -155,3 +155,9 @@ to surface "last AI prompt" per project. Keep entries append-only.
 - **Changed:** Five growth reviews and keyword sizing written. State pages, labeling guides, the home and `/foods/` hubs, license-cost guides and the `/states/` directory rebuilt from cited data, with tests. PRD phases v3.B–v3.E added. All committed and pushed, last commit `c2aa2eb`.
 - **Decided:** 10x impressions is the v3.A goal. State head terms are now a target; national terms aren't. The license-cost text cut shipped as is. The remaining short pages stay short rather than padded.
 - **Open:** Growth reviews due 12-22, 12-29 and 12-31. Pick the new food categories. Cloudflare redirect rule. Request indexing for 3 URLs. Optional Texas ingredient-label re-check.
+
+## 2026-12-07 — code session
+- **Asked:** How many pages the last commit (v3.E) changed, and how many changed since Google last crawled them; whether those changes risk a Google penalty; whether there's a per-commit Google gate; a lamill prompt for per-commit penalty checks (scaled content, fake freshness, misleading markup).
+- **Changed:** Created `docs/handoff-lamill-penalty-checks.md`. Added `docs/handoff-*.md` to `.gitignore`. Committed and pushed `docs/Prompts.md` (163325d) and `.gitignore` (1ade38a). Copied the handoff file to the portfolio repo's `docs/`.
+- **Decided:** v3.E changed 44 pages and added none. 140 pages changed since their last crawl, 92 with visible changes. Penalty risk is low. Keep the handoff file out of git.
+- **Open:** Whether to build a gate, and which kind, is still undecided. The handoff copy in portfolio is untracked with no ignore rule. Manual indexing requests for the 16 state pages are pending.
