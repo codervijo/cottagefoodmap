@@ -40,6 +40,17 @@ Fields: **Repro** · **Expected** · **Actual** · **Where** · **Severity**
   pages, and a file in `dist/` behind each URL. The existing `trailing-slash.test.js` regex-scans
   source only and couldn't see JSON-LD, sitemaps, or hrefs built from variables. Checked by
   injecting a slashless link, an `http://` link, and a dead link (all three caught).
+- **Follow-up 2026-12-24 — 2-hop chain closed:** `http://` + slashless URLs took 2 hops (301 to
+  https, then 308 to the slash). A Cloudflare Single Redirect rule on the zone
+  (`lamill:http-slash-1hop:cottagefoodmap.com`, written via lamill's
+  `cloudflare.put_dynamic_redirect_rules`) now sends them straight to `https://…/path/` with one
+  301, keeping the query string: `not ssl and http.host eq "cottagefoodmap.com" and not
+  ends_with(http.request.uri.path, "/") and not http.request.uri.path contains "."` →
+  `concat("https://cottagefoodmap.com", http.request.uri.path, "/")`. Paths with a dot (files) are
+  left to the plain https redirect. Zone setting Always Use HTTPS is off; the plain `http://`
+  redirect comes from elsewhere and is unchanged. Verified: curl one hop on page, query and file
+  URLs; `pnpm crawl-check` all forms 1 hop. Not in the repo (zone config); a fleet check + fixer in
+  lamill is unplaced.
 
 ### BUG-002 · 2026-09-22 — Florida shows out-of-state shipping as "Yes"
 
