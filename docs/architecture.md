@@ -291,7 +291,7 @@ Cloudflare 308s the slashless form. Enforced by `trailing-slash.test.js`.
   packaged for sale at a farmers market"); the product itself is still a claim, which ADR-012 covers.
 - **Label rules are free text.** v3.C classifies `labeling_requirements` lines by regex (ADR-015).
   Candidate fix: store label items as structured fields (item, required/conditional, wording, type
-  size) with their own citations; v3.L/v3.N (label checklist, label image) would need the same.
+  size) with their own citations; v3.O/v3.Q (label checklist, label image) would need the same.
 - ~~**Fee term not stored.**~~ Resolved in v3.E: `license_fee_term_years` (NJ 2, WA 2, PA 1) restates the
   cited `license_cost_usd` notes; statements, titles, and the fee table show the term and a per-year cost.
 
